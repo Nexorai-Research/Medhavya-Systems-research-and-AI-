@@ -6,6 +6,7 @@ import { AlertCircle, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import { track } from "@/lib/analytics";
+import { loadTurnstile } from "./turnstile-client";
 import { ENQUIRY_TYPES, enquiryLabels, leadInputSchema, toFieldErrors, type EnquiryType, type FieldErrors } from "./schema";
 
 interface Option {
@@ -32,6 +33,35 @@ export function LeadForm({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [productSlug, setProductSlug] = useState("");
+
+  // Optional Cloudflare Turnstile check; the whole block is inert unless a public site key was configured at build time.
+  const turnstileKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const widgetBox = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | undefined>(undefined);
+  const [turnstileToken, setTurnstileToken] = useState<string | undefined>();
+  useEffect(() => {
+    if (!turnstileKey) return;
+    let cancelled = false;
+    loadTurnstile()
+      .then((api) => {
+        if (cancelled || !widgetBox.current) return;
+        widgetId.current = api.render(widgetBox.current, {
+          sitekey: turnstileKey,
+          callback: setTurnstileToken,
+          "expired-callback": () => setTurnstileToken(undefined),
+          "error-callback": () => setTurnstileToken(undefined),
+        });
+      })
+      .catch(() => undefined); // if the script is blocked the server decides; the visitor sees the normal error then
+    return () => {
+      cancelled = true;
+      if (widgetId.current) window.turnstile?.remove(widgetId.current);
+    };
+  }, [turnstileKey]);
+  const resetTurnstile = () => {
+    setTurnstileToken(undefined);
+    if (widgetId.current) window.turnstile?.reset(widgetId.current);
+  };
 
   // Pre-select a product from ?product= and capture campaign attribution (no personal data).
   // Runs once after hydration; the product list is read through a ref so a new array
@@ -82,16 +112,23 @@ export function LeadForm({
       return;
     }
 
+    if (turnstileKey && !turnstileToken) {
+      setStatus({ kind: "error", message: "Please complete the verification check below, then send your enquiry." });
+      return;
+    }
+
     setErrors({});
     setStatus({ kind: "submitting" });
     try {
-      const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      const body = turnstileKey ? { ...payload, turnstileToken } : payload;
+      const res = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setStatus({ kind: "success", reference: data.reference });
         track("form_success", { form: payload.enquiryType });
         return;
       }
+      if (turnstileKey) resetTurnstile(); // a token is single-use
       if (res.status === 400 && data.errors) {
         setErrors(data.errors);
         setStatus({ kind: "idle" });
@@ -99,6 +136,7 @@ export function LeadForm({
       }
       setStatus({ kind: "error", message: data.error ?? "Something went wrong. Please try again.", requestId: data.requestId });
     } catch {
+      if (turnstileKey) resetTurnstile();
       setStatus({ kind: "error", message: "We could not reach the server. Check your connection and try again." });
     }
   }
@@ -224,6 +262,8 @@ export function LeadForm({
           <span>Optional: send me occasional product updates. You can unsubscribe at any time.</span>
         </label>
       </div>
+
+      {turnstileKey && <div ref={widgetBox} className="min-h-[65px]" />}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">

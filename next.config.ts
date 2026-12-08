@@ -10,9 +10,13 @@ const isCloudflare = process.env.CF_BUILD === "1";
  * hydration without per-request nonces; moving to nonces would make every page dynamic.
  * Revisit when analytics or third-party embeds are introduced.
  */
+/** Cloudflare Turnstile needs its script and challenge iframe; allowed only when a site key is configured. */
+const turnstile = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? " https://challenges.cloudflare.com" : "";
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}${turnstile}`,
+  ...(turnstile ? [`frame-src${turnstile}`] : []),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",

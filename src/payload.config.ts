@@ -4,6 +4,9 @@ import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
 import { EnterpriseServices, Industries, ProductCategories, Products, Resources } from "./cms/collections/content";
+import { DemoSchedules } from "./cms/collections/DemoSchedules";
+import { FollowUps } from "./cms/collections/FollowUps";
+import { LeadActivities } from "./cms/collections/LeadActivities";
 import { Leads } from "./cms/collections/Leads";
 import { Users } from "./cms/collections/Users";
 
@@ -28,8 +31,10 @@ export default buildConfig({
     user: Users.slug,
     avatar: "default", // no third-party (Gravatar) requests
     meta: { titleSuffix: " · Medhavya CMS" },
+    importMap: { baseDir: dirname },
+    components: { views: { dashboard: { Component: "/cms/dashboard/DashboardView#DashboardView" } } },
   },
-  collections: [Users, ProductCategories, Products, Industries, EnterpriseServices, Resources, Leads],
+  collections: [Users, ProductCategories, Products, Industries, EnterpriseServices, Resources, Leads, LeadActivities, DemoSchedules, FollowUps],
   editor: lexicalEditor(),
   db: postgresAdapter({
     // Cloudflare Workers cannot reuse a connection across requests, so each client is used once there.
