@@ -6,6 +6,7 @@ import { leadRepository } from "@/features/leads/store";
 import { env } from "@/lib/env";
 import { log } from "@/lib/log";
 import { createSharedRateLimiter } from "@/lib/shared-rate-limit";
+import { takeTurnstileToken, turnstileEnabled, verifyTurnstile } from "@/lib/turnstile";
 
 const MAX_BODY_BYTES = 16 * 1024;
 const limiter = createSharedRateLimiter({ limit: env().LEAD_RATE_LIMIT_PER_10_MIN, windowMs: 10 * 60 * 1000, useDatabase: Boolean(env().DATABASE_URL) });
@@ -52,6 +53,16 @@ export async function POST(request: NextRequest) {
     body = JSON.parse(text);
   } catch {
     return json({ ok: false, error: "Invalid JSON", requestId }, 400, requestId);
+  }
+
+  if (turnstileEnabled()) {
+    const { token, rest } = takeTurnstileToken(body);
+    body = rest;
+    const outcome = await verifyTurnstile(token, { secret: env().TURNSTILE_SECRET_KEY!, remoteIp: clientKey(request) });
+    if (outcome === "failed") {
+      log.warn("lead.turnstile.failed", { requestId });
+      return json({ ok: false, error: "Please complete the verification check and try again.", requestId }, 400, requestId);
+    }
   }
 
   try {
