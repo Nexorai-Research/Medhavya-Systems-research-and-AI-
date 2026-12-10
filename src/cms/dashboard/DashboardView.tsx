@@ -96,7 +96,7 @@ export async function DashboardView({ payload, searchParams, user }: AdminViewSe
   return (
     <Gutter>
       <h1 style={{ marginBottom: 4 }}>Sales dashboard</h1>
-      <p style={{ opacity: 0.7, marginTop: 0 }}>Live numbers from the database. Dates use India time (IST). Archived requests are excluded unless ticked.</p>
+      <p style={{ opacity: 0.7, marginTop: 0 }}>Numbers come from the database and are cached for up to 30 seconds (last read {new Date(data.generatedAt).toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata" })} IST); your own edits show immediately. Dates use India time (IST). Archived requests are excluded unless ticked.</p>
 
       <form method="get" style={{ ...card, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "end", marginBottom: 20 }}>
         <label style={{ display: "grid", gap: 2, fontSize: 12 }}>From<input type="date" name="from" defaultValue={f.from} style={input} /></label>

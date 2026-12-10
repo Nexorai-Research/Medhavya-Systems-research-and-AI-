@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { hasRole } from "../access";
+import { invalidateDashboardCache } from "../dashboard/cache";
 import { setLeadStatusIfEarly } from "../lead-sync";
 
 export const DEMO_STATUSES = ["Scheduled", "Confirmed", "Rescheduled", "Cancelled", "Completed", "No Show"] as const;
@@ -19,7 +20,9 @@ export const DemoSchedules: CollectionConfig = {
     delete: ({ req }) => hasRole(req.user, "super-admin"),
   },
   hooks: {
+    afterDelete: [() => invalidateDashboardCache()],
     afterChange: [
+      () => invalidateDashboardCache(),
       async ({ doc, previousDoc, operation, req }) => {
         const leadId = typeof doc.lead === "object" ? doc.lead.id : doc.lead;
         const log = (type: string, fromValue?: string | null, toValue?: string | null) =>
