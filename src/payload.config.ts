@@ -22,6 +22,16 @@ function secret() {
   return "development-only-secret-do-not-use-in-production";
 }
 
+/**
+ * On Cloudflare the database is reached through Hyperdrive (connection pooling close to the database) when the
+ * `HYPERDRIVE` binding exists in wrangler.jsonc; otherwise, and everywhere else, DATABASE_URL is used directly.
+ * The binding is read from the request context without importing the adapter, so Node scripts and Docker are unaffected.
+ */
+function databaseUrl() {
+  const ctx = (globalThis as Record<symbol, { env?: { HYPERDRIVE?: { connectionString?: string } } } | undefined>)[Symbol.for("__cloudflare-context__")];
+  return ctx?.env?.HYPERDRIVE?.connectionString || process.env.DATABASE_URL;
+}
+
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   secret: secret(),
@@ -39,7 +49,7 @@ export default buildConfig({
   db: postgresAdapter({
     // Cloudflare Workers cannot reuse a connection across requests, so each client is used once there.
     pool: {
-      connectionString: process.env.DATABASE_URL,
+      connectionString: databaseUrl(),
       ...(typeof navigator !== "undefined" && navigator.userAgent === "Cloudflare-Workers" ? { maxUses: 1 } : {}),
     },
     migrationDir: path.resolve(dirname, "../migrations"),

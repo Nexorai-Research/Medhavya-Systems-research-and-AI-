@@ -6,6 +6,11 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "observability": { "enabled": true },
+  // Runs the Worker near the database instead of near the visitor when that lowers total latency (admin, lead form).
+  "placement": { "mode": "smart" },
+  // Connection pooling for PostgreSQL. Create it once, then uncomment and paste the id (see docs/website/11_DEPLOYMENT_RUNBOOK.md):
+  //   npx wrangler hyperdrive create medhavya-db --connection-string="postgres://USER:PASS@HOST:5432/DB?sslmode=require"
+  // "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive-config-id>" }],
   "preview_urls": false,
   "routes": [
     { "pattern": "medhavyasystems.in", "custom_domain": true },

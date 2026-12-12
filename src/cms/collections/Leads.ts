@@ -1,6 +1,7 @@
 import type { CollectionConfig, FieldAccess } from "payload";
 import { ENQUIRY_TYPES } from "../../features/leads/schema";
 import { hasRole } from "../access";
+import { invalidateDashboardCache } from "../dashboard/cache";
 
 /** Analysts see pipeline metrics, not people: personal fields are hidden from them. */
 const notAnalystOnly: FieldAccess = ({ req }) => hasRole(req.user, "super-admin", "sales");
@@ -35,7 +36,9 @@ export const Leads: CollectionConfig = {
     group: "Sales",
   },
   hooks: {
+    afterDelete: [() => invalidateDashboardCache()],
     afterChange: [
+      () => invalidateDashboardCache(),
       async ({ doc, previousDoc, operation, req }) => {
         const log = (type: string, fromValue?: string | null, toValue?: string | null) =>
           req.payload.create({

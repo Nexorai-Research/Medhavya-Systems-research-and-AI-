@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { ROLES, isSuperAdmin, superAdminField } from "../access";
+import { invalidateDashboardCache } from "../dashboard/cache";
 
 export const Users: CollectionConfig = {
   slug: "users",
@@ -14,6 +15,8 @@ export const Users: CollectionConfig = {
     delete: ({ req }) => isSuperAdmin(req.user),
   },
   hooks: {
+    afterChange: [() => invalidateDashboardCache()],
+    afterDelete: [() => invalidateDashboardCache()],
     // The very first account created through /admin becomes the Super Admin.
     beforeChange: [
       async ({ data, operation, req }) => {

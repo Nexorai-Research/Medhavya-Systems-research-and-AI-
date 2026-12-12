@@ -5,11 +5,15 @@ import type { HeroVideoSource } from "@/lib/hero-videos";
 
 type NetworkInfo = { saveData?: boolean; effectiveType?: string };
 
-/** True on a genuinely large, fast display, where the 4K master is worth its download. */
-function wantsUhd() {
+/** True when the visitor asked to save data or is on a slow connection: no footage is downloaded then. */
+function lowBandwidth() {
   const conn = (navigator as Navigator & { connection?: NetworkInfo }).connection;
-  if (conn?.saveData || (conn?.effectiveType && conn.effectiveType !== "4g")) return false;
-  return window.innerWidth >= 1700 && window.innerWidth * window.devicePixelRatio >= 3000;
+  return conn?.saveData === true || (conn?.effectiveType !== undefined && conn.effectiveType !== "4g");
+}
+
+/** True on a genuinely large, fast display, where a 4K master (if one is configured) is worth its download. */
+function wantsUhd() {
+  return !lowBandwidth() && window.innerWidth >= 1700 && window.innerWidth * window.devicePixelRatio >= 3000;
 }
 
 /**
@@ -52,6 +56,7 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
     // (and this hero can mount several clips over time), which would delay load indicators, Lighthouse and tests
     // for as long as footage is still downloading. Until then the dark base shows.
     const attach = () => {
+      if (lowBandwidth() || reduced.matches) return; // Save-Data, slow networks and reduced motion never download the clip
       el.src = video.uhd && wantsUhd() ? video.uhd : video.hd;
       sync();
     };
@@ -79,7 +84,7 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
         tabIndex={-1}
         onLoadedData={() => setReady(true)}
       />

@@ -51,3 +51,12 @@ Editor saves a Draft, requests review. A Reviewer approves (Published). Then `np
 4. Email/CRM provider for lead notifications (a webhook adapter exists), and an analytics provider.
 5. Who holds the first Super Admin account.
 6. Legal review of Privacy, Terms, Cookies and Accessibility pages; real product facts; contact details (see the implementation report).
+
+## 7. Performance on Cloudflare Workers
+
+- **Database path:** put PostgreSQL in or near India (Mumbai/Singapore) and keep it always-on (free tiers that auto-suspend add seconds to the first request). Create a Hyperdrive config (`npx wrangler hyperdrive create medhavya-db --connection-string="postgres://..."`), uncomment the `hyperdrive` block in `wrangler.jsonc` and paste the id. `src/payload.config.ts` uses the binding automatically and falls back to `DATABASE_URL`. Keep `DATABASE_URL` set as a secret.
+- **Smart Placement** is enabled in `wrangler.jsonc`.
+- **Plan:** Payload's admin exceeds the Workers Free bundle and CPU limits; use Workers Paid ($5/month) if the dashboard shows Error 1102 or the deploy is rejected for size.
+- **Videos:** keep clips muted, 1280 px wide, 24 fps, under ~5 MB. Re-encode with `ffmpeg -i in.mp4 -an -vf "scale='min(1280,iw)':-2,fps=24" -c:v libx264 -crf 30 -preset medium -pix_fmt yuv420p -movflags +faststart out.mp4`. `public/_headers` makes videos cache for a year (rename a file when its content changes).
+- **Caching:** `open-next.config.ts` serves prerendered pages from the static-assets cache. This suits the current setup, where content changes by rebuilding (`cms:publish` + deploy hook). If on-demand revalidation is introduced, switch to the R2 incremental cache.
+- **Separate admin:** if the admin still slows the public site, deploy the CMS as its own Worker on `admin.medhavyasystems.in`.

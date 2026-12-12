@@ -1,5 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { hasRole } from "../access";
+import { invalidateDashboardCache } from "../dashboard/cache";
 import { refreshLeadNextFollowUp } from "../lead-sync";
 
 export const FOLLOW_UP_TYPES = ["Call", "Email", "WhatsApp", "Meeting", "Send Proposal", "Other"] as const;
@@ -26,7 +27,9 @@ export const FollowUps: CollectionConfig = {
         return data;
       },
     ],
+    afterDelete: [() => invalidateDashboardCache()],
     afterChange: [
+      () => invalidateDashboardCache(),
       async ({ doc, previousDoc, operation, req }) => {
         const leadId = typeof doc.lead === "object" ? doc.lead.id : doc.lead;
         const log = (type: string, toValue?: string | null) =>
