@@ -12,8 +12,8 @@ import { resourceImages, typeStyles } from "@/lib/resource-images";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Resources",
-  description: "Insights, guides and articles from Medhavya Systems on applied AI, enterprise delivery and product design.",
+  title: "Software and AI Insights",
+  description: "Articles and guides from Medhavya Systems on applied AI, enterprise software delivery and privacy-first product design.",
   path: "/resources",
 });
 

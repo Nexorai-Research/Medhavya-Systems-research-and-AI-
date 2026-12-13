@@ -11,8 +11,8 @@ import { getEnterpriseServices, getIndustries, getProducts, getProductsBySlugs }
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Solutions",
-  description: "Cross-product solutions that combine Medhavya products and services around common business goals.",
+  title: "Integrated Business Solutions",
+  description: "See how Medhavya products and services work together to connect sales, stock, finance and daily operations around your business goals.",
   path: "/solutions",
 });
 

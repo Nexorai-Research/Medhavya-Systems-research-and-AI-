@@ -8,8 +8,8 @@ import { getProducts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Request a Demo",
-  description: "Request a product demonstration from Medhavya Systems.",
+  title: "Request a Software Demo",
+  description: "Request a demo of Medhavya software. Tell us which product you are interested in and what your business needs, and our team will follow up.",
   path: "/request-demo",
 });
 

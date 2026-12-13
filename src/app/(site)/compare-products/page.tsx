@@ -8,8 +8,8 @@ import { getCategories, getIndustries, getProducts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Compare products",
-  description: "Compare Medhavya Systems products side by side: category, lifecycle stage, capabilities, deployment and integrations.",
+  title: "Compare Business Software",
+  description: "Compare Medhavya software products side by side by category, lifecycle stage, capabilities, deployment options and integrations.",
   path: "/compare-products",
 });
 

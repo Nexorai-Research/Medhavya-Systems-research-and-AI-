@@ -8,8 +8,8 @@ import { platformLayers } from "@/components/visuals/layers";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Technology",
-  description: "How Medhavya Systems designs, builds and operates software: shared platform foundations, applied AI with review, and disciplined delivery.",
+  title: "Our Technology and Engineering",
+  description: "How Medhavya Systems designs, builds and runs software: shared platform foundations, applied AI with human review and disciplined delivery.",
   path: "/technology",
 });
 

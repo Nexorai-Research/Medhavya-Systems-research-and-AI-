@@ -12,8 +12,8 @@ import { getEnterpriseServices } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Enterprise Solutions",
-  description: "Custom software, AI & automation, and integration & modernization from Medhavya Enterprise Solutions.",
+  title: "Software Development Services",
+  description: "Custom software, web and mobile apps, AI automation, integration, cloud, data and support services for businesses from Medhavya Systems.",
   path: "/enterprise-solutions",
 });
 

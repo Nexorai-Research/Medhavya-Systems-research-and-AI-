@@ -1762,7 +1762,7 @@
       ],
       "seo": {
         "title": "Custom Software Development",
-        "description": "Purpose-built enterprise software, delivered in phases."
+        "description": "Custom software development for web portals, field applications, internal tools and dashboards, delivered in clear phases you can review."
       }
     },
     {
@@ -1792,8 +1792,8 @@
         "Monitoring and quality reports"
       ],
       "seo": {
-        "title": "AI & Automation Services",
-        "description": "Governed applied AI and workflow automation."
+        "title": "AI Automation Services",
+        "description": "AI automation services: document extraction, workflow routing and assistants grounded in your content, with human review and monitoring."
       }
     },
     {
@@ -1822,8 +1822,8 @@
         "Operational runbooks"
       ],
       "seo": {
-        "title": "Integration & Modernization",
-        "description": "System integration, data migration and legacy modernisation."
+        "title": "System Integration & Modernization",
+        "description": "API design, system integration, data migration and step-by-step legacy modernisation to connect the business systems you already use."
       }
     },
     {
@@ -1853,7 +1853,7 @@
       ],
       "seo": {
         "title": "Web Application Development",
-        "description": "Secure, accessible web applications and portals."
+        "description": "Web application development for customer and partner portals, dashboards and workflow apps that are secure, responsive and accessible."
       }
     },
     {
@@ -1882,8 +1882,8 @@
         "Source code and documentation"
       ],
       "seo": {
-        "title": "Mobile Application Development",
-        "description": "Mobile applications for field teams and customers."
+        "title": "Mobile App Development",
+        "description": "Mobile app development for field teams and customers, with data capture, offline-tolerant workflows and back-office integration."
       }
     },
     {
@@ -1912,8 +1912,8 @@
         "Recovery runbook"
       ],
       "seo": {
-        "title": "Cloud & DevOps",
-        "description": "Delivery pipelines, infrastructure and monitoring."
+        "title": "Cloud and DevOps Services",
+        "description": "Cloud and DevOps services covering delivery pipelines, infrastructure as code, monitoring, alerting, backup and recovery planning."
       }
     },
     {
@@ -1942,8 +1942,8 @@
         "Data quality report"
       ],
       "seo": {
-        "title": "Data Engineering & Analytics",
-        "description": "Data pipelines, quality and decision-ready reporting."
+        "title": "Data Engineering and Analytics",
+        "description": "Data pipelines, warehousing, quality checks, dashboards and reporting that turn business data into information you can act on."
       }
     },
     {
@@ -1972,8 +1972,8 @@
         "Governance model"
       ],
       "seo": {
-        "title": "Consulting & Digital Transformation",
-        "description": "Honest technology roadmaps and transformation support."
+        "title": "Digital Transformation Consulting",
+        "description": "Technology and process assessment, phased roadmaps, build-or-buy analysis and governance support for digital transformation."
       }
     },
     {
@@ -2002,8 +2002,8 @@
         "Updated documentation"
       ],
       "seo": {
-        "title": "Maintenance & Support",
-        "description": "Ongoing maintenance, security updates and improvements."
+        "title": "Software Maintenance and Support",
+        "description": "Software maintenance and support: defect fixes, security and dependency updates, performance reviews and planned improvements."
       }
     }
   ],

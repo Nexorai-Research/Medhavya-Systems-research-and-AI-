@@ -10,8 +10,8 @@ import { telHref, whatsappHref } from "@/lib/contact-links";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Contact",
-  description: "Contact Medhavya Systems about products, enterprise projects or partnerships.",
+  title: "Contact Our Software Team",
+  description: "Contact Medhavya Systems about software products, custom development, AI automation, enterprise projects or partnerships.",
   path: "/contact",
 });
 

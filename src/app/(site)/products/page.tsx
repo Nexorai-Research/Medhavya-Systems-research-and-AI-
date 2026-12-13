@@ -9,8 +9,8 @@ import { getCategories, getFeaturedProducts, getProducts } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Products",
-  description: "Explore Medhavya Systems software products across agriculture, retail, AI, finance, enterprise, education, healthcare and logistics.",
+  title: "Business Software Products",
+  description: "Explore Medhavya software for agro retail, CRM, business management, schools, ERP, finance, healthcare and logistics, with each product's current status.",
   path: "/products",
 });
 
