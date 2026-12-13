@@ -9,8 +9,8 @@ import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "About",
-  description: "Medhavya Systems is a product-led technology company building intelligent software and delivering practical enterprise solutions.",
+  title: "About Our Software Company",
+  description: "Medhavya Systems is a product-led technology company building intelligent software products and delivering practical enterprise solutions.",
   path: "/about",
 });
 

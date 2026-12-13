@@ -15,9 +15,16 @@ import { site } from "@/content/site";
 import { getCategories, getEnterpriseServices, getFeaturedProducts, getIndustries, getProducts, getProductsBySlugs, getResources } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
+const seoTitle = `${site.name} | AI, Software Development & Automation`;
+const seoDescription =
+  "Medhavya Systems builds software products, custom applications, AI automation and enterprise solutions for growing businesses. Request a demo.";
+const baseMetadata = pageMetadata({ title: seoTitle, description: seoDescription, path: "/" });
+
 export const metadata = {
-  ...pageMetadata({ title: `${site.name} — ${site.tagline}`, description: site.positioning, path: "/" }),
-  title: { absolute: `${site.name} — ${site.tagline}` },
+  ...baseMetadata,
+  title: { absolute: seoTitle },
+  // Set here so the share title does not repeat the company name and the generated share card is kept.
+  openGraph: { ...baseMetadata.openGraph, title: seoTitle, images: ["/opengraph-image"] },
 };
 
 const serviceIcons = { "custom-software": Blocks, "ai-automation": Cpu, "integration-modernization": GitMerge } as const;

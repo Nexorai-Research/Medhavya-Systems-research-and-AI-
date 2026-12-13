@@ -7,8 +7,8 @@ import { Starfield } from "@/components/visuals/Starfield";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Security",
-  description: "An overview of Medhavya Systems security and privacy practices.",
+  title: "Data Security and Privacy",
+  description: "How Medhavya Systems approaches security and privacy: least-privilege access, audit trails, data minimisation and careful data handling.",
   path: "/security",
 });
 

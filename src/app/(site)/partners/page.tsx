@@ -7,8 +7,8 @@ import { LeadForm } from "@/features/leads/LeadForm";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Partners",
-  description: "Partner with Medhavya Systems on technology integration, implementation and industry solutions.",
+  title: "Technology Partner Program",
+  description: "Partner with Medhavya Systems on technology integration, software implementation and industry solutions. Tell us how you would like to work.",
   path: "/partners",
 });
 

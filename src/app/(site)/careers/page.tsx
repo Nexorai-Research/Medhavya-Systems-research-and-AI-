@@ -7,8 +7,8 @@ import { LeadForm } from "@/features/leads/LeadForm";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Careers",
-  description: "Work with Medhavya Systems. Tell us about your skills and the kind of work you want to do.",
+  title: "Software and Technology Careers",
+  description: "Interested in building practical software? Tell Medhavya Systems about your skills and the kind of work you want to do.",
   path: "/careers",
 });
 

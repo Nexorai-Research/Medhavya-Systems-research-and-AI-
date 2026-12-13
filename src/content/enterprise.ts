@@ -17,7 +17,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Web applications and portals", "Mobile-friendly field applications", "Internal tools and dashboards", "Product engineering for new software products"],
     boundaries: ["We scope work in phases and agree acceptance criteria before build", "We do not take on projects without a named client-side owner"],
     deliverables: ["Discovery report and scope", "Design prototypes", "Tested, documented source code", "Deployment and hand-over runbook"],
-    seo: { title: "Custom Software Development", description: "Purpose-built enterprise software, delivered in phases." },
+    seo: { title: "Custom Software Development", description: "Custom software development for web portals, field applications, internal tools and dashboards, delivered in clear phases you can review." },
   },
   {
     slug: "ai-automation",
@@ -31,7 +31,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Document extraction and classification", "Workflow automation and routing", "Assistants grounded in your own content", "Evaluation and monitoring of AI output"],
     boundaries: ["Human review for consequential decisions", "No automated decisions in clinical, legal or credit contexts without explicit approval", "Your data is not used to train shared models"],
     deliverables: ["Use-case assessment", "Evaluated prototype", "Production integration", "Monitoring and quality reports"],
-    seo: { title: "AI & Automation Services", description: "Governed applied AI and workflow automation." },
+    seo: { title: "AI Automation Services", description: "AI automation services: document extraction, workflow routing and assistants grounded in your content, with human review and monitoring." },
   },
   {
     slug: "integration-modernization",
@@ -45,7 +45,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["API design and system integration", "Data migration and validation", "Incremental legacy modernisation", "Cloud readiness assessment"],
     boundaries: ["Incremental change over big-bang rewrites", "Rollback plans for every cut-over"],
     deliverables: ["Integration architecture", "Migration plan with validation checks", "Modernised components", "Operational runbooks"],
-    seo: { title: "Integration & Modernization", description: "System integration, data migration and legacy modernisation." },
+    seo: { title: "System Integration & Modernization", description: "API design, system integration, data migration and step-by-step legacy modernisation to connect the business systems you already use." },
   },
   {
     slug: "web-application-development",
@@ -59,7 +59,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Customer and partner portals", "Dashboards and workflow applications", "Accessible, responsive front ends", "API-backed web platforms"],
     boundaries: ["Scope and acceptance criteria agreed before build", "Accessibility (WCAG 2.2 AA) is a delivery requirement, not an extra"],
     deliverables: ["Prototype and design system", "Tested web application", "API and deployment documentation", "Hand-over runbook"],
-    seo: { title: "Web Application Development", description: "Secure, accessible web applications and portals." },
+    seo: { title: "Web Application Development", description: "Web application development for customer and partner portals, dashboards and workflow apps that are secure, responsive and accessible." },
   },
   {
     slug: "mobile-application-development",
@@ -73,7 +73,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Field-data capture applications", "Customer-facing mobile experiences", "Offline-tolerant workflows", "Integration with back-office systems"],
     boundaries: ["Platform choice (native, cross-platform or progressive web app) is justified in the discovery phase", "App-store publishing needs client-owned developer accounts"],
     deliverables: ["Mobile prototype", "Tested application build", "Release and support plan", "Source code and documentation"],
-    seo: { title: "Mobile Application Development", description: "Mobile applications for field teams and customers." },
+    seo: { title: "Mobile App Development", description: "Mobile app development for field teams and customers, with data capture, offline-tolerant workflows and back-office integration." },
   },
   {
     slug: "cloud-devops",
@@ -83,7 +83,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Continuous integration and delivery pipelines", "Infrastructure as code", "Monitoring, logging and alerting", "Backup and recovery planning"],
     boundaries: ["Hosting region and data residency are agreed with the client before provisioning", "Cost estimates are stated as estimates with their assumptions"],
     deliverables: ["Environment and pipeline design", "Automated deployment", "Monitoring dashboards", "Recovery runbook"],
-    seo: { title: "Cloud & DevOps", description: "Delivery pipelines, infrastructure and monitoring." },
+    seo: { title: "Cloud and DevOps Services", description: "Cloud and DevOps services covering delivery pipelines, infrastructure as code, monitoring, alerting, backup and recovery planning." },
   },
   {
     slug: "data-engineering-analytics",
@@ -93,7 +93,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Data pipelines and warehousing", "Data quality checks", "Dashboards and operational reporting", "Foundations for machine-learning use cases"],
     boundaries: ["Metric definitions are agreed and documented with the business owner", "Personal data is minimised and access is role-based"],
     deliverables: ["Data inventory and model", "Automated pipelines", "Dashboards with documented definitions", "Data quality report"],
-    seo: { title: "Data Engineering & Analytics", description: "Data pipelines, quality and decision-ready reporting." },
+    seo: { title: "Data Engineering and Analytics", description: "Data pipelines, warehousing, quality checks, dashboards and reporting that turn business data into information you can act on." },
   },
   {
     slug: "consulting-digital-transformation",
@@ -103,7 +103,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Technology and process assessment", "Roadmaps with phased priorities", "Build, buy or integrate analysis", "Programme governance support"],
     boundaries: ["Recommendations state their assumptions and uncertainty", "We say so when an off-the-shelf tool is the better choice"],
     deliverables: ["Assessment report", "Prioritised roadmap", "Business case with stated assumptions", "Governance model"],
-    seo: { title: "Consulting & Digital Transformation", description: "Honest technology roadmaps and transformation support." },
+    seo: { title: "Digital Transformation Consulting", description: "Technology and process assessment, phased roadmaps, build-or-buy analysis and governance support for digital transformation." },
   },
   {
     slug: "maintenance-support",
@@ -113,7 +113,7 @@ export const enterpriseServices: EnterpriseService[] = [
     capabilities: ["Defect resolution", "Dependency and security updates", "Performance and reliability reviews", "Planned enhancement releases"],
     boundaries: ["Support hours and response targets are written into the agreement", "Work on software we did not build starts with an assessment"],
     deliverables: ["Support agreement", "Monthly maintenance report", "Patched and tested releases", "Updated documentation"],
-    seo: { title: "Maintenance & Support", description: "Ongoing maintenance, security updates and improvements." },
+    seo: { title: "Software Maintenance and Support", description: "Software maintenance and support: defect fixes, security and dependency updates, performance reviews and planned improvements." },
   },
 ];
 

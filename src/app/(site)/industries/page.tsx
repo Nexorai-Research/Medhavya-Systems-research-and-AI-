@@ -10,8 +10,8 @@ import { getIndustries, getProductsBySlugs } from "@/lib/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Industries",
-  description: "How Medhavya Systems products and services support agriculture, healthcare, education, retail, logistics, manufacturing and financial services.",
+  title: "Industry-Specific Software",
+  description: "Software and services for agriculture, healthcare, education, retail, logistics, manufacturing, financial services and other industries.",
   path: "/industries",
 });
 
