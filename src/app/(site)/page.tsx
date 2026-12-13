@@ -17,7 +17,7 @@ import { pageMetadata } from "@/lib/seo";
 
 const seoTitle = `${site.name} | AI, Software Development & Automation`;
 const seoDescription =
-  "Medhavya Systems provides innovative software solutions, web development, custom application development, and IT services to help businesses improve efficiency and grow digitally.";
+  "Medhavya Systems builds software products, custom applications, AI automation and enterprise solutions for growing businesses. Request a demo.";
 const baseMetadata = pageMetadata({ title: seoTitle, description: seoDescription, path: "/" });
 
 export const metadata = {
