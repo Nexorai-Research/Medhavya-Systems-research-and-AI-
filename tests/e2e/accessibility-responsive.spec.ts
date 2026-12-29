@@ -48,11 +48,35 @@ test.describe("keyboard and responsive behaviour", () => {
     await expect(page).toHaveURL(/\/products$/);
   });
 
-  for (const width of [360, 390, 768, 1024, 1280]) {
+  test("mobile menu locks the page, returns focus on Escape and closes on a same-page link", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "mobile only");
+    await page.goto("/products");
+    const toggle = page.getByRole("button", { name: /(Open|Close) menu/ });
+    const mobileNav = page.getByRole("navigation", { name: "Mobile" });
+    await toggle.click();
+    await expect(page.locator("#main")).toHaveAttribute("inert", "");
+    await page.keyboard.press("Escape");
+    await expect(mobileNav).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await expect(page.locator("#main")).not.toHaveAttribute("inert", "");
+    await toggle.click();
+    await mobileNav.getByText("Products", { exact: true }).click();
+    await mobileNav.getByRole("link", { name: "All products" }).click();
+    await expect(mobileNav).toBeHidden();
+  });
+
+  test("form fields are at least 16px on touch screens, so iOS does not zoom", async ({ page, isMobile }) => {
+    test.skip(!isMobile, "touch only");
+    await page.goto("/contact");
+    const sizes = await page.locator("input:not([type=checkbox]):not([type=hidden]), select, textarea").evaluateAll((els) => els.map((el) => parseFloat(getComputedStyle(el).fontSize)));
+    expect(Math.min(...sizes)).toBeGreaterThanOrEqual(16);
+  });
+
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
     test(`no horizontal overflow at ${width}px`, async ({ page, isMobile }) => {
       test.skip(isMobile, "viewport set explicitly");
       await page.setViewportSize({ width, height: 900 });
-      for (const path of ["/", "/products", "/products/medhavya-erp", "/enterprise-solutions"]) {
+      for (const path of ["/", "/products", "/products/medhavya-erp", "/enterprise-solutions", "/contact"]) {
         await page.goto(path);
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
         expect(overflow, `${path} at ${width}px`).toBeLessThanOrEqual(0);

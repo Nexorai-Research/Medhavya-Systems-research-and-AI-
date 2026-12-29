@@ -111,7 +111,7 @@ export default async function CategoryPage({ params }: PageProps<"/product-categ
             <ul className="mt-4 flex flex-wrap gap-2">
               {relatedIndustries.map((i) => (
                 <li key={i.slug}>
-                  <Link href={`/industries/${i.slug}`} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary">
+                  <Link href={`/industries/${i.slug}`} className="inline-flex min-h-10 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-medium text-ink hover:border-primary hover:text-primary">
                     {i.name} <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
                 </li>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsivePhoto } from "@/components/visuals/ResponsivePhoto";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: PageProps<"/resources/blog
         {img && (
           <Container className="max-w-5xl pb-0">
             <div className="relative aspect-[21/9] overflow-hidden rounded-t-[var(--radius-lg)] bg-midnight shadow-[var(--shadow-lift)]">
-              <Image src={img.cover} alt="" fill priority unoptimized sizes="(min-width: 1024px) 64rem, 100vw" className="object-cover" style={{ objectPosition: img.position }} />
+              <ResponsivePhoto src={img.cover} sizes="(min-width: 1024px) 64rem, 100vw" eager style={{ objectPosition: img.position }} />
             </div>
           </Container>
         )}
@@ -75,14 +75,14 @@ export default async function ArticlePage({ params }: PageProps<"/resources/blog
               </div>
               {i === 0 && img?.inline && (
                 <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-[var(--radius-lg)] bg-midnight">
-                  <Image src={img.inline} alt="" fill unoptimized sizes="48rem" className="object-cover" />
+                  <ResponsivePhoto src={img.inline} sizes="48rem" />
                 </div>
               )}
             </section>
           ))}
         </div>
         <div className="mt-14 border-t border-line pt-8">
-          <Link href="/resources" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+          <Link href="/resources" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary pointer-coarse:py-3">
             <ArrowLeft aria-hidden className="size-4" /> All resources
           </Link>
           {related.length > 0 && (

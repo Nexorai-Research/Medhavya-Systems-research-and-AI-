@@ -74,7 +74,7 @@ export function CatalogueBrowser({ products, categories }: { products: Product[]
 
       <label className="mt-4 flex items-center gap-2 text-sm text-muted">
         Sort by
-        <select value={sort} onChange={(e) => setSort(e.target.value as "featured" | "name" | "stage")} className="h-10 rounded-[var(--radius-md)] border border-line bg-white px-3 text-sm text-ink">
+        <select value={sort} onChange={(e) => setSort(e.target.value as "featured" | "name" | "stage")} className="h-10 pointer-coarse:h-11 rounded-[var(--radius-md)] border border-line bg-white px-3 text-sm text-ink">
           <option value="featured">Featured</option>
           <option value="name">Name (A–Z)</option>
           <option value="stage">Most mature first</option>
@@ -111,6 +111,7 @@ export function CatalogueBrowser({ products, categories }: { products: Product[]
         )}
       </div>
 
+      <h2 className="sr-only">Products</h2>
       {results.length > 0 ? (
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {results.map((p) => (
@@ -177,7 +178,7 @@ function FilterChip({ pressed, onClick, children }: { pressed: boolean; onClick:
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors",
+        "inline-flex min-h-10 pointer-coarse:min-h-11 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-colors",
         pressed ? "border-transparent bg-gradient-to-r from-primary to-electric text-white shadow-[0_8px_20px_-8px_rgb(49_95_213/0.6)] [&>span]:text-white/80" : "border-line bg-white text-ink hover:border-primary hover:text-primary",
       )}
     >

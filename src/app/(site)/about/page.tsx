@@ -49,7 +49,7 @@ export default function AboutPage() {
       <section className="relative overflow-hidden bg-gradient-to-b from-canvas to-[#f1f6fd] py-20 sm:py-24">
         <div aria-hidden className="pointer-events-none absolute -top-24 -left-32 size-[26rem] rounded-full bg-electric/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 size-[24rem] rounded-full bg-cyan/15 blur-3xl" />
-        <Container className="relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <Container className="relative grid gap-12 xl:grid-cols-[0.9fr_1.1fr]">
           <SectionHeading eyebrow="Mission" title="Help organisations operate, adapt and grow with software that is intelligent and practical." />
           <div data-reveal-group="90" className="grid gap-5 sm:grid-cols-2">
             <div className="group relative flex flex-col overflow-hidden rounded-[var(--radius-lg)] border border-line bg-white p-6 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]">

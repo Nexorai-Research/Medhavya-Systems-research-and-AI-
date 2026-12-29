@@ -19,12 +19,12 @@ export function CtaBand({
           <div aria-hidden className="bg-grid-dark absolute inset-0 [mask-image:radial-gradient(circle_at_80%_20%,black,transparent_70%)]" />
           <div aria-hidden className="absolute -right-24 -bottom-32 size-[420px] rounded-full border border-gold/30" />
           <div aria-hidden className="absolute -right-10 -bottom-20 size-[300px] rounded-full border border-electric/40" />
-          <div className="relative grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+          <div className="relative grid gap-8 xl:grid-cols-[1.4fr_1fr] xl:items-end">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
               <p className="mt-4 max-w-xl leading-relaxed text-white/70">{intro}</p>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap xl:justify-end">
               <ButtonLink href={primary.href} variant="light" arrow>
                 {primary.label}
               </ButtonLink>

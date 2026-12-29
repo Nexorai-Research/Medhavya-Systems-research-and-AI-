@@ -167,41 +167,57 @@ export function HeroStage({ nodes, eyebrow, videos, children }: { nodes: HeroNod
 
           {/* Mobile: synced product spotlight */}
           <div className="mt-10 sm:hidden">
-            <Link
-              href={`/products/${spotlight.slug}`}
+            {/* Only the product row (with its arrow) opens the product; the bars below switch which one is shown. */}
+            <div
               className="dark-section relative block overflow-hidden rounded-[var(--radius-lg)] bg-midnight p-4 text-white shadow-[var(--shadow-lift)]"
             >
               <div aria-hidden className="bg-grid-dark absolute inset-0 opacity-60" />
               <div aria-hidden className="absolute -top-16 -right-16 size-48 rounded-full bg-electric/30 blur-3xl" />
               <div key={spotlight.slug} className="eco3d-status relative">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-white/10 text-cyan">
+                <Link href={`/products/${spotlight.slug}`} className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-cyan">
                     <CategoryIcon icon={spotlight.icon} className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold">{spotlight.name}</span>
-                    <span className="block truncate text-xs text-white/65">{spotlight.summary}</span>
+                    <span className="grid text-xs leading-snug text-white/65">
+                      {/* every summary shares one cell, so the card keeps the tallest height while rotating */}
+                      {nodes.map((n) => (
+                        <span key={n.slug} className={`col-start-1 row-start-1 ${n.slug === spotlight.slug ? "" : "invisible"}`}>
+                          {n.summary}
+                        </span>
+                      ))}
+                    </span>
                   </span>
-                  <ArrowRight aria-hidden className="size-4 text-white/60" />
-                </div>
+                  <ArrowRight aria-hidden className="size-4 shrink-0 text-white/60" />
+                </Link>
                 {spotlightKind && (
                   <div className="mt-3">
                     <ProductVignette kind={spotlightKind} reduced={reduced} />
                   </div>
                 )}
               </div>
-              <div aria-hidden className="relative mt-3 flex gap-1.5">
+              <div role="group" aria-label="Choose a product to preview" className="relative -mb-4 flex gap-1.5">
                 {nodes.map((n, i) => (
-                  <span key={n.slug} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i === (active ?? 0) ? "bg-cyan" : "bg-white/15"}`} />
+                  <button
+                    key={n.slug}
+                    type="button"
+                    aria-label={`Show ${n.name}`}
+                    aria-current={i === shown ? "true" : undefined}
+                    onClick={() => setCycle(i)}
+                    className="flex h-11 flex-1 cursor-pointer items-center"
+                  >
+                    <span className={`h-1 w-full rounded-full transition-colors duration-500 ${i === shown ? "bg-cyan" : "bg-white/15"}`} />
+                  </button>
                 ))}
               </div>
-            </Link>
+            </div>
           </div>
         </div>
 
         <figure aria-label="Illustration of the Medhavya product ecosystem" className="hidden sm:block">
           <Ecosystem3D nodes={nodes} active={active} onHover={setHovered} sceneRef={sceneRef} reduced={reduced} />
-          <figcaption className={`mt-10 text-center font-mono text-[0.72rem] tracking-wide ${onVideo ? "hero-on-video-text text-white" : "text-muted"}`}>Illustrative ecosystem · demo product listings · hover a product</figcaption>
+          <figcaption className={`mt-10 text-center font-mono text-[0.75rem] tracking-wide ${onVideo ? "hero-on-video-text text-white" : "text-muted"}`}>Illustrative ecosystem · demo product listings · hover a product</figcaption>
         </figure>
       </Container>
     </div>

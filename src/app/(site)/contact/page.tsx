@@ -39,7 +39,7 @@ export default function ContactPage() {
         <div aria-hidden className="pointer-events-none absolute -top-24 -left-32 size-[26rem] rounded-full bg-electric/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 size-[24rem] rounded-full bg-cyan/15 blur-3xl" />
         <Container className="relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="space-y-10">
+          <div className="min-w-0 space-y-10">
             <ul data-reveal-group="80" className="space-y-3">
               {routes.map(({ Icon, title, text, href, tint }) => (
                 <li key={title}>
@@ -47,11 +47,11 @@ export default function ContactPage() {
                     <span aria-hidden className={`flex size-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110 ${tint}`}>
                       <Icon className="size-5" strokeWidth={1.8} />
                     </span>
-                    <span className="flex-1">
+                    <span className="min-w-0 flex-1">
                       <span className="block font-semibold text-midnight">{title}</span>
                       <span className="block text-sm text-muted">{text}</span>
                     </span>
-                    <ArrowRight aria-hidden className="size-4 text-primary transition-transform group-hover:translate-x-1" />
+                    <ArrowRight aria-hidden className="size-4 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
                   </Link>
                 </li>
               ))}
@@ -72,7 +72,7 @@ export default function ContactPage() {
                   Email
                 </CardLabel>
                 <dd className="mt-1 pl-6 text-muted">
-                  {site.contact.email ? <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a> : "Our public email address will be published here shortly. Please use the form."}
+                  {site.contact.email ? <a href={`mailto:${site.contact.email}`} className="inline-block [overflow-wrap:anywhere] pointer-coarse:py-3">{site.contact.email}</a> : "Our public email address will be published here shortly. Please use the form."}
                 </dd>
               </div>
               {tel && (
@@ -81,7 +81,7 @@ export default function ContactPage() {
                   Phone
                 </CardLabel>
                   <dd className="mt-1 pl-6 text-muted">
-                    <a href={tel}>{site.contact.phone}</a>
+                    <a href={tel} className="inline-block pointer-coarse:py-3">{site.contact.phone}</a>
                   </dd>
                 </div>
               )}
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   WhatsApp
                 </CardLabel>
                   <dd className="mt-1 pl-6 text-muted">
-                    <a href={wa} target="_blank" rel="noopener noreferrer">
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-block pointer-coarse:py-3">
                       Chat on WhatsApp
                     </a>
                   </dd>
@@ -99,7 +99,7 @@ export default function ContactPage() {
               )}
             </dl>
           </div>
-          <div id="contact-form" className="relative scroll-mt-24 overflow-hidden rounded-[var(--radius-xl)] border border-white/80 bg-white/90 p-6 shadow-[var(--shadow-lift)] backdrop-blur-md sm:p-10">
+          <div id="contact-form" className="relative min-w-0 scroll-mt-24 overflow-hidden rounded-[var(--radius-xl)] border border-white/80 bg-white/90 p-6 shadow-[var(--shadow-lift)] backdrop-blur-md sm:p-10">
             <AccentBar className="from-primary via-electric to-cyan" />
             <h2 className="mb-8 text-xl font-semibold text-midnight">Send us a message</h2>
             <LeadForm enquiryType="General" showTypeSelect />

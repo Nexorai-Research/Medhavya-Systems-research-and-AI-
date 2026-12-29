@@ -78,6 +78,9 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
 
   return (
     <div className={`hero-video-parallax absolute inset-x-0 -top-[10vh] bottom-0 transition-opacity duration-1000 ${active ? "opacity-100" : "opacity-0"}`}>
+      {/* First frame of the clip: shows at once, and stays when the clip is withheld (slow network, Save-Data). */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized poster from scripts/extract-video-posters.mjs */}
+      <img src={video.hd.replace(/\.mp4$/, ".webp")} alt="" fetchPriority="high" decoding="async" className="hero-video-drift absolute inset-0 size-full object-cover" />
       <video
         ref={ref}
         className={`hero-video-drift absolute inset-0 size-full object-cover transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}

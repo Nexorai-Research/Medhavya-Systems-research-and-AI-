@@ -35,7 +35,7 @@ export function Breadcrumbs({ items, tone = "light" }: { items: Crumb[]; tone?: 
         {[{ label: "Home", href: "/" }, ...items].map((c, i, all) => (
           <li key={c.label} className="flex items-center gap-1">
             {c.href && i < all.length - 1 ? (
-              <Link href={c.href} className={cn("inline-block py-1.5", tone === "light" ? "hover:text-primary" : "hover:text-white")}>
+              <Link href={c.href} className={cn("tap-wide inline-block py-1.5 pointer-coarse:py-3.5", tone === "light" ? "hover:text-primary" : "hover:text-white")}>
                 {c.label}
               </Link>
             ) : (

@@ -11,6 +11,22 @@ import { useEffect } from "react";
  * only for fine pointers without a reduced-motion preference.
  */
 export function MotionEffects() {
+  // Looping animations keep using the processor when scrolled out of view, which drains phones: pause them there.
+  useEffect(() => {
+    const main = document.getElementById("main");
+    if (!main) return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => e.target.toggleAttribute("data-offscreen", !e.isIntersecting)), { rootMargin: "100px" });
+    const watch = () => main.querySelectorAll("section").forEach((s) => io.observe(s));
+    watch();
+    // Route changes and streamed content add sections later.
+    const added = new MutationObserver(watch);
+    added.observe(main, { childList: true, subtree: true });
+    return () => {
+      added.disconnect();
+      io.disconnect();
+    };
+  }, []);
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");

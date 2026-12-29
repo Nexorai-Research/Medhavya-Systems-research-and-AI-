@@ -1,0 +1,42 @@
+/* Touch screens only. 16px fields stop iOS from zooming on focus. The sign-in controls get finger-sized targets;
+   the dense signed-in screens keep their layout and only lift tiny controls to the WCAG 2.2 AA minimum (24px). */
+@media (pointer: coarse) {
+  html body input:not([type="checkbox"], [type="radio"]),
+  html body textarea,
+  html body select,
+  html body .rs__input-container,
+  html body .rs__input-container input {
+    font-size: max(1rem, 16px) !important;
+  }
+  html body .nav-group__toggle,
+  html body .nav a,
+  html body .popup-button,
+  html body .list-create-new-doc__create-new-button,
+  html body .array-field__add-row,
+  html body .array-field__header-action {
+    min-height: 24px;
+  }
+  html body .table td a {
+    display: inline-block;
+    min-height: 24px;
+  }
+  html body .sort-column__button,
+  html body .rs__multi-value__remove,
+  html body .multi-value-remove,
+  html body .dropdown-indicator,
+  html body .nav__log-out,
+  html body .nav-toggler,
+  html body .step-nav__home,
+  html body .popup-button,
+  html body .date-time-picker__clear-button,
+  html body .nav__mobile-close {
+    min-width: 24px;
+    min-height: 24px;
+  }
+  html body .template-minimal .btn,
+  html body .template-minimal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

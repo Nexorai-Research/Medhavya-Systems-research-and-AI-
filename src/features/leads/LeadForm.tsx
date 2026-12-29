@@ -242,7 +242,7 @@ export function LeadForm({
       </div>
 
       <div className="grid gap-3 rounded-[var(--radius-md)] bg-canvas p-4">
-        <label className="flex gap-3 text-sm text-ink">
+        <label className="flex gap-3 text-sm text-ink pointer-coarse:min-h-11">
           <input type="checkbox" {...field("privacyAcknowledged")} className="mt-0.5 size-4 shrink-0 accent-primary" />
           <span>
             I have read the{" "}
@@ -257,7 +257,7 @@ export function LeadForm({
             <AlertCircle aria-hidden className="size-4" /> {errors.privacyAcknowledged}
           </p>
         )}
-        <label className="flex gap-3 text-sm text-muted">
+        <label className="flex gap-3 text-sm text-muted pointer-coarse:min-h-11">
           <input type="checkbox" name="marketingOptIn" className="mt-0.5 size-4 shrink-0 accent-primary" />
           <span>Optional: send me occasional product updates. You can unsubscribe at any time.</span>
         </label>

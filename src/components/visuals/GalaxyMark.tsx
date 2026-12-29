@@ -13,11 +13,16 @@ import Image from "next/image";
  * a click or tap bursts it back into the galaxy, and it re-forms. The finished logo stays crisp at all times; only the stars behind it react.
  * Decorative only (aria-hidden); reduced-motion users get the finished logo, drawn once.
  */
-const SRC = "/brand/medhavya-mark-hd.png";
+const SRC = "/brand/medhavya-mark-hd.webp";
 const SAMPLE_W = 160; // logo sampling resolution
 const DUST = 2200; // extra stars that stay in the galaxy
 const LOGO = 0.714; // logo width as a fraction of the square canvas
 const ARMS = 3;
+// Phones get fewer, slightly larger particles, a lower canvas resolution and half the frame rate: the full effect
+// leaves a mid-range phone unable to respond to taps.
+const LITE_SAMPLE_W = 90;
+const LITE_DUST = 600;
+const LITE_FRAME_MS = 1000 / 30;
 
 const GALAXY = 2.5; // seconds: swirl only
 const FORM = 3.2; // seconds: converge into the M
@@ -67,35 +72,38 @@ function morph(s: number, d: number) {
   return 1;
 }
 
-function build(img: HTMLImageElement): P[] {
-  const sh = Math.round((SAMPLE_W * img.naturalHeight) / img.naturalWidth);
+function build(img: HTMLImageElement, lite: boolean): P[] {
+  const sampleW = lite ? LITE_SAMPLE_W : SAMPLE_W;
+  const dustCount = lite ? LITE_DUST : DUST;
+  const grain = lite ? 1.6 : 1;
+  const sh = Math.round((sampleW * img.naturalHeight) / img.naturalWidth);
   const off = document.createElement("canvas");
-  off.width = SAMPLE_W;
+  off.width = sampleW;
   off.height = sh;
   const c = off.getContext("2d", { willReadFrequently: true });
   if (!c) return [];
-  c.drawImage(img, 0, 0, SAMPLE_W, sh);
-  const data = c.getImageData(0, 0, SAMPLE_W, sh).data;
+  c.drawImage(img, 0, 0, sampleW, sh);
+  const data = c.getImageData(0, 0, sampleW, sh).data;
   const out: P[] = [];
   const base = (arm: number) => ({ arm, rad: Math.pow(Math.random(), 0.55), ang0: Math.random() - 0.5, jit: Math.random() - 0.5 });
   for (let y = 0; y < sh; y++) {
-    for (let x = 0; x < SAMPLE_W; x++) {
-      const i = (y * SAMPLE_W + x) * 4;
+    for (let x = 0; x < sampleW; x++) {
+      const i = (y * sampleW + x) * 4;
       if (data[i + 3] < 130) continue;
-      const tx = ((x + Math.random()) / SAMPLE_W - 0.5) * 2 * LOGO;
-      const ty = ((y + Math.random()) / SAMPLE_W - sh / SAMPLE_W / 2) * 2 * LOGO;
+      const tx = ((x + Math.random()) / sampleW - 0.5) * 2 * LOGO;
+      const ty = ((y + Math.random()) / sampleW - sh / sampleW / 2) * 2 * LOGO;
       out.push({
         tx, ty, col: vivid(data[i], data[i + 1], data[i + 2]), ...base(Math.floor(Math.random() * ARMS)),
-        size: 0.5 + Math.random() * 1.2, delay: Math.min(1, Math.hypot(tx, ty) / LOGO), tw: Math.random() * 6.28,
+        size: (0.5 + Math.random() * 1.2) * grain, delay: Math.min(1, Math.hypot(tx, ty) / LOGO), tw: Math.random() * 6.28,
         dust: false, ox: 0, oy: 0,
       });
     }
   }
   const dustCols = ["rgb(40,100,255)", "rgb(0,200,240)", "rgb(255,176,32)", "rgb(120,110,255)", "rgb(30,140,255)", "rgb(255,120,180)"];
-  for (let k = 0; k < DUST; k++) {
+  for (let k = 0; k < dustCount; k++) {
     out.push({
       tx: 0, ty: 0, col: dustCols[k % dustCols.length], ...base(Math.floor(Math.random() * ARMS)),
-      size: 0.5 + Math.random() * 1.6, delay: 0, tw: Math.random() * 6.28, dust: true, ox: 0, oy: 0,
+      size: (0.5 + Math.random() * 1.6) * grain, delay: 0, tw: Math.random() * 6.28, dust: true, ox: 0, oy: 0,
     });
   }
   return out;
@@ -112,6 +120,8 @@ export function GalaxyMark() {
     const ctx = cv.getContext("2d");
     if (!ctx) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lite = window.matchMedia("(pointer: coarse), (max-width: 767px)").matches;
+    let lastDraw = 0;
     let parts: P[] = [];
     let logo: HTMLImageElement | null = null;
     let size = 0;
@@ -124,15 +134,21 @@ export function GalaxyMark() {
     const mouse = { x: 9, y: 9, on: false };
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      dpr = Math.min(window.devicePixelRatio || 1, lite ? 2 : 3);
       size = box.clientWidth;
       cv.width = Math.round(size * dpr);
       cv.height = Math.round(size * dpr);
+      lastDraw = 0; // resizing clears the canvas: draw the next frame straight away
     };
 
     const frame = (now: number) => {
       raf = 0;
       if (!parts.length || !logo) return;
+      if (lite && !reduced && now - lastDraw < LITE_FRAME_MS - 2) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastDraw = now;
       const t = now / 1000;
       let s = reduced ? GALAXY + FORM + 1 : (now - epoch) / 1000;
       // click burst: everything scatters back to the galaxy, then the cycle restarts
@@ -214,7 +230,7 @@ export function GalaxyMark() {
         const py = half + y * half;
         const r = (p.size * (1 - 0.3 * m) + 0.45) * unit * 1.1;
         ctx.fillStyle = p.col;
-        if (p.size > 1.15 && m < 0.9) {
+        if (!lite && p.size > 1.15 && m < 0.9) {
           ctx.globalAlpha = alpha * 0.3;
           const gs = r * 7;
           ctx.drawImage(sprite(p.col), px - gs / 2, py - gs / 2, gs, gs);
@@ -241,7 +257,9 @@ export function GalaxyMark() {
       for (const p of parts) if (!p.dust) drawParticle(p);
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
-      if (!reduced && visible && !document.hidden) raf = requestAnimationFrame(frame);
+      // On phones the loop rests once the logo is whole (a tap bursts it again): repainting it for ever starves taps.
+      const settled = lite && bt < 0 && s > formedAt + 1.5;
+      if (!reduced && !settled && visible && !document.hidden) raf = requestAnimationFrame(frame);
       else running = false;
     };
 
@@ -254,7 +272,7 @@ export function GalaxyMark() {
     const img = new window.Image();
     img.onload = () => {
       logo = img;
-      parts = build(img);
+      parts = build(img, lite);
       resize();
       epoch = performance.now();
       box.dataset.ready = "true";
@@ -287,7 +305,10 @@ export function GalaxyMark() {
     };
     const onDown = () => {
       const s = (performance.now() - epoch) / 1000;
-      if (burstAt < 0 && s > GALAXY + FORM * 0.9) burstAt = performance.now();
+      if (burstAt < 0 && s > GALAXY + FORM * 0.9) {
+        burstAt = performance.now();
+        kick();
+      }
     };
     cv.addEventListener("pointermove", onMove);
     cv.addEventListener("pointerleave", onLeave);

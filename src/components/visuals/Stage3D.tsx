@@ -7,18 +7,21 @@ import "./visuals.css";
 /**
  * Reusable 3D stage (the hero's camera, generalised). The scene eases toward the pointer
  * anywhere inside the surrounding <section>, sways gently on its own when idle, pauses
- * off-screen, and stays still under prefers-reduced-motion.
+ * off-screen, and stays still on touch screens and under prefers-reduced-motion.
  */
 export function Stage3D({
   children,
   className,
   base = { rx: 10, ry: -14 },
   range = { x: 14, y: 8 },
+  alive = false,
 }: {
   children: ReactNode;
   className?: string;
   base?: { rx: number; ry: number };
   range?: { x: number; y: number };
+  /** Keep the sway and float on touch screens too, so the scene looks the same on every device. */
+  alive?: boolean;
 }) {
   const cameraRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
@@ -37,7 +40,9 @@ export function Stage3D({
       scene.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     };
     apply(base.rx, base.ry);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Touch screens get a still scene: there is no pointer to follow, and the idle sway redraws every 3D layer on
+    // every frame, which made scrolling and taps lag on phones.
+    if (window.matchMedia(alive ? "(prefers-reduced-motion: reduce)" : "(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
 
     const area = camera.closest("section") ?? camera;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -80,10 +85,10 @@ export function Stage3D({
       area.removeEventListener("pointermove", onMove as EventListener);
       area.removeEventListener("pointerleave", onLeave);
     };
-  }, [baseRx, baseRy, rangeX, rangeY]);
+  }, [baseRx, baseRy, rangeX, rangeY, alive]);
 
   return (
-    <div ref={cameraRef} aria-hidden className={cn("s3d-camera relative mx-auto w-full", className)}>
+    <div ref={cameraRef} aria-hidden className={cn("s3d-camera relative mx-auto w-full max-sm:w-[86%]", alive && "s3d-alive", className)}>
       <div ref={sceneRef} className="s3d-scene absolute inset-0">
         {children}
       </div>

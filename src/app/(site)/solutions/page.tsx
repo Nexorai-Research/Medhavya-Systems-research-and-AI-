@@ -103,7 +103,7 @@ export default function SolutionsPage() {
                   <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-black/35 via-black/25 to-black/45" />
                   <AccentBar className={a.bar} />
                   <div className="relative flex items-center gap-3">
-                    <span aria-hidden className={`flex size-11 items-center justify-center rounded-xl bg-gradient-to-br font-mono text-sm font-semibold text-white shadow-sm ${a.bar}`}>
+                    <span aria-hidden className={`flex size-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br font-mono text-sm font-semibold text-white shadow-sm ${a.bar}`}>
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h2 className="eco-title text-2xl font-semibold tracking-tight">{s.title}</h2>
@@ -121,7 +121,7 @@ export default function SolutionsPage() {
                     {products.map((p, j) => (
                       <li key={p.slug} className="flex items-center gap-2">
                         {j > 0 && <ArrowRight aria-hidden className="size-3.5 text-white" />}
-                        <Link href={`/products/${p.slug}`} className="eco-chip inline-flex items-center gap-1 rounded-full border border-white/40 px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors hover:bg-white/45">
+                        <Link href={`/products/${p.slug}`} className="eco-chip inline-flex items-center gap-1 rounded-full border border-white/40 px-3 py-1.5 pointer-coarse:min-h-11 text-xs font-semibold whitespace-nowrap transition-colors hover:bg-white/45">
                           {p.name}
                         </Link>
                       </li>
@@ -137,7 +137,7 @@ export default function SolutionsPage() {
       <section className="pb-4">
         <Container>
           <SectionHeading eyebrow="Browse by sector" title="Looking for your industry?" />
-          <Link href="/industries" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-strong">
+          <Link href="/industries" className="mt-6 inline-flex items-center gap-1.5 pointer-coarse:py-2.5 font-semibold text-primary hover:text-primary-strong">
             See industries <ArrowRight aria-hidden className="size-4" />
           </Link>
         </Container>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ResponsivePhoto } from "@/components/visuals/ResponsivePhoto";
 import Link from "next/link";
 import { ArrowRight, Clock } from "lucide-react";
 import { CtaBand } from "@/components/CtaBand";
@@ -24,7 +24,7 @@ function Cover({ slug, className }: { slug: string; className?: string }) {
   if (!img) return <div aria-hidden className={`bg-gradient-to-br from-primary to-electric ${className ?? ""}`} />;
   return (
     <div aria-hidden className={`relative overflow-hidden bg-midnight ${className ?? ""}`}>
-      <Image src={img.cover} alt="" fill unoptimized sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" style={{ objectPosition: img.position }} />
+      <ResponsivePhoto src={img.cover} sizes="(min-width: 1024px) 50vw, 100vw" className="transition-transform duration-700 ease-out group-hover:scale-105" style={{ objectPosition: img.position }} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
     </div>
   );

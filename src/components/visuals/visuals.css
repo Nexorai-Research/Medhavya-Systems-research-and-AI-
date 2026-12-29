@@ -32,6 +32,17 @@
     transform: translate3d(0, -7px, 12px);
   }
 }
+/* Phones: the same depth and layout, without layers that move all the time (see Stage3D). */
+@media (pointer: coarse) {
+  .s3d-scene {
+    will-change: auto;
+  }
+  .s3d-camera:not(.s3d-alive) .float3d,
+  .s3d-camera:not(.s3d-alive) .spin-slow,
+  .s3d-camera:not(.s3d-alive) .spin-slow-rev {
+    animation: none;
+  }
+}
 .glass {
   background: linear-gradient(160deg, rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.7));
   border: 1px solid rgb(255 255 255 / 0.9);
@@ -97,10 +108,10 @@ section:hover .deck-card {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 60%;
+  width: 56%;
   aspect-ratio: 1.3;
   border-radius: 20px;
-  translate: -50% -50% calc(var(--i) * 54px);
+  translate: -50% -50% calc(var(--i) * 80px - 31px);
   animation: plate-pulse var(--cycle, 8s) ease-in-out infinite;
   animation-delay: calc(var(--i) * var(--step, 2s));
 }
@@ -108,11 +119,11 @@ section:hover .deck-card {
   0%,
   28%,
   100% {
-    translate: -50% -50% calc(var(--i) * 54px);
+    translate: -50% -50% calc(var(--i) * 80px - 31px);
   }
   8%,
   20% {
-    translate: -50% -50% calc(var(--i) * 54px + 22px);
+    translate: -50% -50% calc(var(--i) * 80px - 31px + 8px);
     border-color: rgb(53 185 214 / 0.9);
     box-shadow:
       0 0 0 1px rgb(53 185 214 / 0.5),
@@ -121,7 +132,7 @@ section:hover .deck-card {
 }
 .plate.is-focus {
   animation: none;
-  translate: -50% -50% calc(var(--i) * 54px + 26px);
+  translate: -50% -50% calc(var(--i) * 80px - 31px + 10px);
   border-color: rgb(53 185 214 / 0.9);
   box-shadow:
     0 0 0 1px rgb(53 185 214 / 0.6),
@@ -169,9 +180,101 @@ section:hover .deck-card {
     translate: 0 0 0;
   }
   45% {
-    translate: 0 0 26px;
+    translate: 0 0 var(--lift, 26px);
     box-shadow: 0 26px 40px -18px rgb(49 95 213 / 0.45);
   }
+}
+
+/* ---- Industry tiles (tilted 3 x 3), the same picture at every width ------- */
+/* The box is as tall as the tilted grid looks, not as tall as the square it is drawn in, so no empty
+   band is left above and below. Every length follows the box (cqw), so it only gets smaller or bigger. */
+.mosaic-fit {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  aspect-ratio: 16 / 10;
+}
+.mosaic-fit .s3d-camera {
+  position: absolute;
+  top: 50%;
+  left: 4%;
+  width: 88%;
+  translate: 0 -50%;
+  perspective: 246cqw;
+}
+.mosaic-fit .iso > div {
+  gap: 2.1cqw;
+}
+.mosaic-fit .tile {
+  --lift: 4.6cqw;
+  min-width: 0;
+  gap: 1cqw;
+  border-radius: 2.9cqw;
+}
+.mosaic-fit .tile span {
+  font-size: clamp(0.5rem, 2.15cqw, 0.75rem);
+}
+
+/* ---- Contact / demo scene: one 520px drawing, shrunk as a whole to fit ----- */
+.fit-talk {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  overflow: visible;
+  aspect-ratio: 520 / 320;
+}
+.fit-talk-canvas {
+  /* tan(atan2()) turns "box width / 520px" into a plain number that scale accepts. */
+  --k: tan(atan2(100cqw, 520px));
+  position: absolute;
+  top: calc(-16px * var(--k));
+  left: calc(9px * var(--k));
+  width: 520px;
+  scale: var(--k);
+  transform-origin: top left;
+}
+.fit-talk .s3d-camera {
+  width: 100%;
+}
+
+/* The contact / demo cards stay on screen: heroes pop their visual away after a few seconds, not this one. */
+.pop-out:has(.fit-talk),
+.pop-out:has(.fit-stack) {
+  animation: none;
+}
+.invisible:has(.fit-talk),
+.invisible:has(.fit-stack) {
+  visibility: visible;
+}
+
+/* ---- Layer stack: one drawing for every screen, shrunk as a whole to fit --- */
+.fit-stack {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 540px;
+  margin-inline: auto;
+}
+.fit-stack-box {
+  /* 420px is the width the tilted plates really cover, so phones shrink the text as little as possible. */
+  --k: min(1, tan(atan2(100cqw, 420px)));
+  position: relative;
+  height: calc(440px * var(--k));
+}
+.fit-stack-canvas {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 540px;
+  translate: -50% 0;
+  scale: var(--k);
+  transform-origin: top center;
+}
+.fit-stack .s3d-camera {
+  width: 100%;
 }
 
 /* The concept-UI caption can land on a busy backdrop; a soft pill keeps it readable. */
@@ -184,36 +287,41 @@ section:hover .deck-card {
 
 /* ---- Conversation (contact / demo) ---------------------------------------- */
 .plane-fly {
-  /* Resting place (reduced motion): clear of every card, top-right of the stage. */
-  left: 90%;
-  top: 6%;
+  /* A layer the size of the stage, moved by transform so the flight never causes layout shifts.
+     Resting place (reduced motion): clear of every card, top-right of the stage. */
+  translate: 90% 6%;
   animation: plane-fly 5.5s var(--ease-in-out) infinite;
+}
+.plane-tilt {
+  animation: plane-tilt 5.5s var(--ease-in-out) infinite;
 }
 @keyframes plane-fly {
   /* Starts in the gutter below/left of the "Reply by email" card so it never sits on its text. */
   0% {
-    left: 0%;
-    top: 92%;
+    translate: 0% 68%;
     opacity: 0;
-    rotate: -10deg;
   }
   12% {
     opacity: 1;
   }
   55% {
-    left: 52%;
-    top: 30%;
-    rotate: -24deg;
+    translate: 52% 30%;
   }
   85% {
-    left: 86%;
-    top: 14%;
+    translate: 86% 14%;
     opacity: 1;
   }
   100% {
-    left: 92%;
-    top: 8%;
+    translate: 92% 8%;
     opacity: 0;
+  }
+}
+@keyframes plane-tilt {
+  0% {
+    rotate: -10deg;
+  }
+  55% {
+    rotate: -24deg;
   }
 }
 .cal-pick {
@@ -295,11 +403,128 @@ section:hover .deck-card {
   .beam::after,
   .tile,
   .plane-fly,
+  .plane-tilt,
   .cal-pick,
   .typing span,
   .shield-scan,
   .deal-in,
   .title-word {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Below 1152px (stacked, or a narrow column beside the text): the same pieces laid
+   out flat, side by side or one below another, so nothing covers anything.
+   ========================================================================== */
+@media (max-width: 1151px) {
+  .flat-visual {
+    perspective: none;
+    aspect-ratio: auto;
+    width: 100%;
+  }
+  .flat-visual .s3d-scene {
+    position: relative;
+    transform: none !important;
+    transform-style: flat;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  .flat-visual .p3d,
+  .flat-visual .iso {
+    transform-style: flat;
+  }
+  .flat-visual .z3d {
+    translate: 0 0;
+  }
+  .flat-visual .s3d-scene > [aria-hidden].z3d,
+  .flat-visual .spin-slow,
+  .flat-visual .spin-slow-rev {
+    display: none;
+  }
+
+  /* Catalogue and article cards: two columns instead of a fan. */
+  .flat-deck .s3d-scene {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .flat-deck .deck-card {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+  /* Its own rule: the CSS minifier drops `translate` when it sits next to `transform`. */
+  .flat-deck .s3d-scene > .deck-card {
+    translate: 0 0;
+  }
+  .flat-deck .deck-card > div {
+    height: 100%;
+  }
+  .flat-deck .deck-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .flat-deck .truncate {
+    white-space: normal;
+  }
+  /* Icon above the title: two narrow columns have no room for them side by side. */
+  .flat-deck .deck-card > div > div:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Product preview: window first, the small card under it. */
+  .flat-product .flat-window {
+    position: static;
+    width: 100%;
+  }
+  .flat-product .flat-vignette {
+    position: static;
+    width: 70%;
+    max-width: 18rem;
+    margin-inline: auto;
+  }
+
+  /* Category and security art: emblem, then labels in rows below. */
+  .flat-category .s3d-scene > .p3d,
+  .flat-shield .s3d-scene > .p3d {
+    position: static;
+  }
+  .flat-category .s3d-scene > .flat-core,
+  .flat-shield .s3d-scene > .flat-core {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: 0 0;
+    order: -1;
+    margin-inline: 24%;
+  }
+  .flat-category .s3d-scene > .flat-core {
+    width: 46%;
+    height: auto;
+    aspect-ratio: 1;
+    margin-block: 0.5rem;
+  }
+  .flat-shield .s3d-scene > .flat-core {
+    width: 46%;
+    height: auto;
+    aspect-ratio: 100 / 102;
+    margin-block: 2rem 1.25rem;
+  }
+  .flat-category .s3d-scene > .flat-vignette {
+    order: 1;
+    width: 70%;
+    max-width: 18rem;
+  }
+}
+
+/* Desktop: only the front card of a fanned deck shows its words; the ones behind are shapes. */
+@media (min-width: 1152px) {
+  .flat-deck .deck-card:not(:last-child) :is(.truncate, .deck-title, .deal-in > div + div + div) {
+    visibility: hidden;
   }
 }

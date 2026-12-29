@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
  */
 export function Logo({ tone = "light", className }: { tone?: "light" | "dark"; className?: string }) {
   return (
-    <Link href="/" aria-label="Medhavya Systems — home" className={cn("group inline-flex items-center gap-2.5", className)}>
+    <Link href="/" aria-label="Medhavya Systems — home" className={cn("group inline-flex min-h-11 items-center gap-2.5", className)}>
       <Image src="/brand/medhavya-mark.png" alt="" width={218} height={192} priority className="h-9 w-auto sm:h-10" />
       <span className="flex flex-col leading-none">
         <span
@@ -22,7 +22,7 @@ export function Logo({ tone = "light", className }: { tone?: "light" | "dark"; c
         </span>
         <span
           className={cn(
-            "mt-1 text-[0.58rem] font-medium tracking-[0.42em]",
+            "mt-1 text-[0.66rem] font-medium tracking-[0.36em]",
             tone === "light" ? "text-muted" : "text-white/70",
           )}
         >

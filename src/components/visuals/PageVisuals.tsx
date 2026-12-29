@@ -41,18 +41,18 @@ const centered = (pct: number, z: number): CSSProperties =>
 export function DeckVisual({ cards }: { cards: { title: string; sub: string; icon?: IconKey; lifecycle?: LifecycleStatus; lines?: number }[] }) {
   const n = cards.length;
   return (
-    <Stage3D className="aspect-[5/4] max-w-[540px]" base={{ rx: 16, ry: -16 }}>
+    <Stage3D className="flat-visual flat-deck aspect-[5/4] max-w-[540px]" base={{ rx: 16, ry: -16 }}>
       <div aria-hidden className="z3d absolute inset-[6%] rounded-[32px] bg-grid opacity-70 [mask-image:radial-gradient(circle,black,transparent_70%)]" style={v({ "--z": "-80px" })} />
       {cards.map((c, i) => (
         <div key={c.title} className="deck-card" style={v({ "--i": i, "--n": n })}>
           <div className={cn("deal-in rounded-[18px] p-4", i === n - 1 ? "card-glow shadow-[var(--shadow-lift)]" : "glass")} style={v({ "--delay": `${120 + i * 110}ms` })}>
             <div className="flex items-center gap-2.5">
-              <span className={cn("flex size-9 items-center justify-center rounded-xl", i === n - 1 ? "bg-primary text-white" : "bg-primary/10 text-primary")}>
+              <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl", i === n - 1 ? "bg-primary text-white" : "bg-primary/10 text-primary")}>
                 {c.icon ? <CategoryIcon icon={c.icon} className="size-4" /> : <FileText aria-hidden className="size-4" strokeWidth={1.7} />}
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-sm font-semibold text-midnight">{c.title}</span>
-                <span className="block truncate text-[0.72rem] text-muted">{c.sub}</span>
+                <span className="deck-title block text-sm leading-snug font-semibold text-midnight">{c.title}</span>
+                <span className="block truncate text-[0.75rem] text-muted">{c.sub}</span>
               </span>
             </div>
             <div className="mt-3.5 space-y-1.5">
@@ -86,35 +86,41 @@ export function LayerStackVisual({
 }) {
   const n = layers.length;
   return (
-    <Stage3D className="aspect-square max-w-[520px]" base={{ rx: 4, ry: -6 }} range={{ x: 10, y: 6 }}>
-      <div className="iso">
-        <div className="z3d absolute inset-[4%] rounded-full border border-dashed border-electric/25 spin-slow" style={v({ "--z": "-30px" })} />
-        {layers.map((l, i) => (
-          <div
-            key={l.label}
-            className={cn(
-              "plate flex items-end border p-4",
-              tone === "dark" ? "glass-dark text-white" : "glass text-midnight",
-              focus === i && "is-focus",
-            )}
-            style={v({ "--i": i, "--cycle": `${n * 2}s`, "--step": "2s" })}
-          >
-            <span className="flex items-center gap-2">
-              <span className={cn("flex size-8 items-center justify-center rounded-lg", tone === "dark" ? "bg-white/10 text-cyan" : "bg-primary/10 text-primary")}>
-                <l.icon aria-hidden className="size-4" strokeWidth={1.7} />
-              </span>
-              <span className="text-[0.78rem] font-semibold tracking-wide">{l.label}</span>
-            </span>
-            <span aria-hidden className={cn("absolute top-3 right-3 font-mono text-[0.72rem]", tone === "dark" ? "text-white/40" : "text-muted")}>
-              L{i + 1}
-            </span>
-          </div>
-        ))}
-        {[-18, 0, 18].map((dx, k) => (
-          <span key={dx} className="beam" style={v({ "--h": `${(n - 1) * 54 + 20}px`, marginLeft: `${dx}%`, "--delay": `${k * 0.6}s` })} />
-        ))}
+    <div className="fit-stack">
+      <div className="fit-stack-box">
+        <div className="fit-stack-canvas">
+          <Stage3D alive className="aspect-square" base={{ rx: 4, ry: -6 }} range={{ x: 10, y: 6 }}>
+            <div className="iso">
+              <div className="z3d absolute inset-[4%] rounded-full border border-dashed border-electric/25 spin-slow" style={v({ "--z": "-30px" })} />
+              {layers.map((l, i) => (
+                <div
+                  key={l.label}
+                  className={cn(
+                    "plate flex items-end border p-4",
+                    tone === "dark" ? "glass-dark text-white" : "glass text-midnight",
+                    focus === i && "is-focus",
+                  )}
+                  style={v({ "--i": i, "--cycle": `${n * 2}s`, "--step": "2s" })}
+                >
+                  <span className="flex items-center gap-2">
+                    <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg", tone === "dark" ? "bg-white/10 text-cyan" : "bg-primary/10 text-primary")}>
+                      <l.icon aria-hidden className="size-4" strokeWidth={1.7} />
+                    </span>
+                    <span className="text-[1.06rem] font-semibold whitespace-nowrap">{l.label}</span>
+                  </span>
+                  <span aria-hidden className={cn("absolute top-3 right-3 font-mono text-[0.75rem]", i !== n - 1 && "hidden", tone === "dark" ? "text-white/40" : "text-muted")}>
+                    L{i + 1}
+                  </span>
+                </div>
+              ))}
+              {[-18, 0, 18].map((dx, k) => (
+                <span key={dx} className="beam" style={v({ "--h": `${(n - 1) * 80 + 20}px`, marginLeft: `${dx}%`, "--delay": `${k * 0.6}s` })} />
+              ))}
+            </div>
+          </Stage3D>
+        </div>
       </div>
-    </Stage3D>
+    </div>
   );
 }
 
@@ -129,10 +135,10 @@ export function CategoryVisual({ icon, products }: { icon: IconKey; products: { 
     { left: "70%", top: "70%", z: 100 },
   ];
   return (
-    <Stage3D className="aspect-[5/4] max-w-[540px]" base={{ rx: 14, ry: -18 }}>
+    <Stage3D className="flat-visual flat-category aspect-[5/4] max-w-[540px]" base={{ rx: 14, ry: -18 }}>
       <div className="z3d absolute rounded-full border border-dashed border-primary/25 spin-slow" style={centered(70, -40)} />
       <div className="z3d absolute rounded-full border border-dotted border-gold/40 spin-slow-rev" style={centered(88, -70)} />
-      <div className="p3d absolute top-1/2 left-1/2 size-[42%] -translate-x-1/2 -translate-y-1/2">
+      <div className="flat-core p3d absolute top-1/2 left-1/2 size-[42%] -translate-x-1/2 -translate-y-1/2">
         {[0, 1, 2].map((k) => (
           <div
             key={k}
@@ -160,7 +166,7 @@ export function CategoryVisual({ icon, products }: { icon: IconKey; products: { 
         </div>
       ))}
       {kind && (
-        <div className="p3d absolute bottom-[2%] left-[2%] w-[48%]">
+        <div className="flat-vignette p3d absolute bottom-[2%] left-[2%] w-[48%]">
           <div className="z3d" style={v({ "--z": "120px" })}>
             <div className="float3d glass rounded-2xl p-2" style={v({ "--dur": "8s" })}>
               <ProductVignette kind={kind} />
@@ -179,16 +185,16 @@ export function ProductHeroVisual({ product }: { product: Product }) {
   const kind = vignetteBySlug[product.slug];
   const [t1, t2] = product.mockup.tiles;
   return (
-    <Stage3D className="aspect-[6/5] max-w-[600px]" base={{ rx: 8, ry: -16 }}>
-      <div className="z3d absolute inset-x-[4%] top-[6%]" style={v({ "--z": "0px" })}>
+    <Stage3D className="flat-visual flat-product aspect-[6/5] max-w-[600px]" base={{ rx: 8, ry: -16 }}>
+      <div className="flat-window z3d absolute inset-x-[4%] top-[6%]" style={v({ "--z": "0px" })}>
         <ProductMockup product={product} captionClassName="inline-block rounded-full bg-white/85 px-2.5 py-1 shadow-sm" />
       </div>
       {/* Floating cards sit in the empty corners (header bar, sidebar foot) so they never cover real UI. */}
       {t1 && (
-        <div className="p3d absolute -top-[3%] right-[-3%] hidden w-[30%] sm:block">
+        <div className="p3d absolute -top-[3%] right-[-3%] hidden w-[30%] xl:block">
           <div className="z3d" style={v({ "--z": "90px" })}>
             <div className="float3d glass rounded-2xl p-3" style={v({ "--dur": "7s" })}>
-              <p className="flex items-center gap-1.5 truncate text-[0.72rem] text-muted">
+              <p className="flex items-center gap-1.5 truncate text-[0.75rem] text-muted">
                 <span className="size-1.5 shrink-0 rounded-full bg-success" /> {t1.label}
               </p>
               <p className="mt-0.5 text-lg font-semibold whitespace-nowrap text-midnight tabular-nums">{t1.value}</p>
@@ -197,17 +203,17 @@ export function ProductHeroVisual({ product }: { product: Product }) {
         </div>
       )}
       {t2 && (
-        <div className="p3d absolute top-[60%] -left-[8%] hidden w-[27%] sm:block">
+        <div className="p3d absolute top-[60%] -left-[8%] hidden w-[27%] xl:block">
           <div className="z3d" style={v({ "--z": "60px" })}>
             <div className="float3d glass rounded-2xl p-3" style={v({ "--dur": "8.5s", "--delay": "-2s" })}>
-              <p className="truncate text-[0.72rem] text-muted">{t2.label}</p>
+              <p className="truncate text-[0.75rem] text-muted">{t2.label}</p>
               <p className="mt-0.5 text-lg font-semibold whitespace-nowrap text-midnight tabular-nums">{t2.value}</p>
             </div>
           </div>
         </div>
       )}
       {kind && (
-        <div className="p3d absolute bottom-0 left-0 w-[46%] sm:-right-[6%] sm:bottom-[-4%] sm:left-auto sm:w-[40%]">
+        <div className="flat-vignette p3d absolute bottom-0 left-0 w-[46%] sm:-right-[6%] sm:bottom-[-4%] sm:left-auto sm:w-[40%]">
           <div className="z3d" style={v({ "--z": "130px" })}>
             <div className="float3d glass rounded-2xl p-2" style={v({ "--dur": "9s", "--delay": "-3s" })}>
               <ProductVignette kind={kind} />
@@ -231,9 +237,9 @@ export function ShieldVisual() {
     { label: "Least privilege", Icon: LockKeyhole, left: "64%", top: "74%", z: 110 },
   ];
   return (
-    <Stage3D className="aspect-[5/4] max-w-[520px]" base={{ rx: 10, ry: -18 }}>
+    <Stage3D className="flat-visual flat-shield aspect-[5/4] max-w-[520px]" base={{ rx: 10, ry: -18 }}>
       <div className="z3d absolute rounded-full border border-dashed border-primary/25 spin-slow" style={centered(78, -60)} />
-      <div className="p3d absolute top-1/2 left-1/2 h-[80%] w-[52%] -translate-x-1/2 -translate-y-1/2">
+      <div className="flat-core p3d absolute top-1/2 left-1/2 h-[80%] w-[52%] -translate-x-1/2 -translate-y-1/2">
         {[
           { z: 0, fill: "#E8EEFC", stroke: "#BFD0F7" },
           { z: 28, fill: "#D8F1F7", stroke: "#8AD4E6" },
@@ -315,55 +321,61 @@ export function BrandOrbitVisual({ values }: { values: string[] }) {
 /* -------------------------------------------------------------------------- */
 export function ConversationVisual({ mode = "contact" }: { mode?: "contact" | "demo" }) {
   return (
-    <Stage3D className="aspect-[5/4] max-w-[520px]" base={{ rx: 12, ry: -16 }}>
-      <svg viewBox="0 0 100 80" className="z3d absolute inset-0 size-full" style={v({ "--z": "-20px" })}>
-        <path d="M14 30 C40 30 40 52 64 50 S86 26 88 20" fill="none" stroke="#315FD5" strokeOpacity="0.3" strokeWidth="0.5" strokeDasharray="1.5 1.5" />
-      </svg>
-      <Floating left="2%" top="8%" w="54%" z={60} dur={7}>
-        <div className="glass rounded-2xl p-4">
-          <div className="flex items-center gap-2.5">
-            <span className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <MessageSquareText aria-hidden className="size-4" />
+    <div className="fit-talk">
+      <div className="fit-talk-canvas">
+        <Stage3D alive className="aspect-[5/4]" base={{ rx: 12, ry: -16 }}>
+          <svg viewBox="0 0 100 80" className="z3d absolute inset-0 size-full" style={v({ "--z": "-20px" })}>
+            <path d="M14 30 C40 30 40 52 64 50 S86 26 88 20" fill="none" stroke="#315FD5" strokeOpacity="0.3" strokeWidth="0.5" strokeDasharray="1.5 1.5" />
+          </svg>
+          <Floating left="2%" top="8%" w="54%" z={60} dur={7}>
+            <div className="glass rounded-2xl p-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <MessageSquareText aria-hidden className="size-4" />
+                </span>
+                <span className="text-xs font-semibold text-midnight">{mode === "demo" ? "Demo request" : "Your enquiry"}</span>
+              </div>
+              <div className="mt-3 space-y-1.5">
+                <span className="block h-1.5 w-[90%] rounded-full bg-line" />
+                <span className="block h-1.5 w-[70%] rounded-full bg-line" />
+                <span className="block h-1.5 w-[50%] rounded-full bg-line" />
+              </div>
+            </div>
+          </Floating>
+          <Floating left="50%" top="26%" w="46%" z={110} dur={8.5} delay={-2}>
+            <div className="card-glow rounded-2xl p-3.5 shadow-[var(--shadow-lift)]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-midnight">
+                <CalendarDays aria-hidden className="size-4 text-primary" /> Pick a time
+              </div>
+              <div className="mt-2.5 grid grid-cols-7 gap-1">
+                {Array.from({ length: 21 }, (_, k) => (
+                  <span key={k} className={cn("aspect-square rounded-[4px]", k === 11 ? "cal-pick bg-primary" : k % 7 > 4 ? "bg-canvas" : "bg-line/80")} />
+                ))}
+              </div>
+            </div>
+          </Floating>
+          <Floating left="10%" top="60%" w="50%" z={80} dur={7.5} delay={-4}>
+            <div className="glass-dark rounded-2xl p-3.5 text-white">
+              <div className="flex items-center gap-2 text-xs font-semibold">
+                <CheckCircle2 aria-hidden className="size-4 text-cyan" /> Reply by email
+              </div>
+              <div className="typing mt-2.5 flex gap-1">
+                <span className="size-1.5 rounded-full bg-white" />
+                <span className="size-1.5 rounded-full bg-white" />
+                <span className="size-1.5 rounded-full bg-white" />
+              </div>
+            </div>
+          </Floating>
+          <div className="z3d absolute inset-0" style={v({ "--z": "150px" })}>
+            <span className="plane-fly absolute inset-0">
+              <span className="plane-tilt absolute top-0 left-0 flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-[var(--shadow-lift)]">
+                <Send aria-hidden className="size-4" />
+              </span>
             </span>
-            <span className="text-xs font-semibold text-midnight">{mode === "demo" ? "Demo request" : "Your enquiry"}</span>
           </div>
-          <div className="mt-3 space-y-1.5">
-            <span className="block h-1.5 w-[90%] rounded-full bg-line" />
-            <span className="block h-1.5 w-[70%] rounded-full bg-line" />
-            <span className="block h-1.5 w-[50%] rounded-full bg-line" />
-          </div>
-        </div>
-      </Floating>
-      <Floating left="50%" top="26%" w="46%" z={110} dur={8.5} delay={-2}>
-        <div className="card-glow rounded-2xl p-3.5 shadow-[var(--shadow-lift)]">
-          <div className="flex items-center gap-2 text-xs font-semibold text-midnight">
-            <CalendarDays aria-hidden className="size-4 text-primary" /> Pick a time
-          </div>
-          <div className="mt-2.5 grid grid-cols-7 gap-1">
-            {Array.from({ length: 21 }, (_, k) => (
-              <span key={k} className={cn("aspect-square rounded-[4px]", k === 11 ? "cal-pick bg-primary" : k % 7 > 4 ? "bg-canvas" : "bg-line/80")} />
-            ))}
-          </div>
-        </div>
-      </Floating>
-      <Floating left="10%" top="60%" w="50%" z={80} dur={7.5} delay={-4}>
-        <div className="glass-dark rounded-2xl p-3.5 text-white">
-          <div className="flex items-center gap-2 text-xs font-semibold">
-            <CheckCircle2 aria-hidden className="size-4 text-cyan" /> Reply by email
-          </div>
-          <div className="typing mt-2.5 flex gap-1">
-            <span className="size-1.5 rounded-full bg-white" />
-            <span className="size-1.5 rounded-full bg-white" />
-            <span className="size-1.5 rounded-full bg-white" />
-          </div>
-        </div>
-      </Floating>
-      <div className="z3d absolute inset-0" style={v({ "--z": "150px" })}>
-        <span className="plane-fly absolute flex size-9 items-center justify-center rounded-full bg-white text-primary shadow-[var(--shadow-lift)]">
-          <Send aria-hidden className="size-4" />
-        </span>
+        </Stage3D>
       </div>
-    </Stage3D>
+    </div>
   );
 }
 
@@ -396,28 +408,30 @@ const mosaicIcons: { Icon: LucideIcon; label: string }[] = [
 export function MosaicVisual() {
   const cells = [0, 1, 2, 3, -1, 4, 5, 6, 7];
   return (
-    <Stage3D className="aspect-square max-w-[500px]" base={{ rx: 4, ry: -6 }} range={{ x: 10, y: 6 }}>
-      <div className="iso">
-        <div className="absolute top-1/2 left-1/2 grid w-[78%] -translate-x-1/2 -translate-y-1/2 grid-cols-3 gap-3 p3d">
-          {cells.map((c, k) => {
-            const d = Math.floor(k / 3) + (k % 3);
-            if (c === -1) {
+    <div className="mosaic-fit">
+    <Stage3D alive className="aspect-square" base={{ rx: 4, ry: -6 }} range={{ x: 10, y: 6 }}>
+        <div className="iso">
+          <div className="absolute top-1/2 left-1/2 grid w-[78%] -translate-x-1/2 -translate-y-1/2 grid-cols-3 p3d">
+            {cells.map((c, k) => {
+              const d = Math.floor(k / 3) + (k % 3);
+              if (c === -1) {
+                return (
+                  <div key="core" className="tile glass-dark flex aspect-square items-center justify-center rounded-2xl" style={v({ "--d": d })}>
+                    <Image src="/brand/medhavya-mark.png" alt="" width={218} height={192} className="w-[58%]" />
+                  </div>
+                );
+              }
+              const { Icon, label } = mosaicIcons[c];
               return (
-                <div key="core" className="tile glass-dark flex aspect-square items-center justify-center rounded-2xl" style={v({ "--d": d })}>
-                  <Image src="/brand/medhavya-mark.png" alt="" width={218} height={192} className="w-[58%]" />
+                <div key={label} className="tile glass flex aspect-square flex-col items-center justify-center gap-1.5 rounded-2xl text-primary" style={v({ "--d": d })}>
+                  <Icon aria-hidden className="size-[34%]" strokeWidth={1.5} />
+                  <span className="font-semibold text-midnight">{label}</span>
                 </div>
               );
-            }
-            const { Icon, label } = mosaicIcons[c];
-            return (
-              <div key={label} className="tile glass flex aspect-square flex-col items-center justify-center gap-1.5 rounded-2xl text-primary" style={v({ "--d": d })}>
-                <Icon aria-hidden className="size-[34%]" strokeWidth={1.5} />
-                <span className="text-[0.72rem] font-semibold text-midnight">{label}</span>
-              </div>
-            );
-          })}
+            })}
+          </div>
         </div>
-      </div>
-    </Stage3D>
+      </Stage3D>
+    </div>
   );
 }

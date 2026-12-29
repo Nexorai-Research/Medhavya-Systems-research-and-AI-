@@ -35,6 +35,9 @@
   --radius-md: 10px;
   --radius-lg: 16px;
   --radius-xl: 24px;
+  /* The full desktop menu starts at 1152px, not 1280px: on a 150%-scaled 1920px laptop Edge gives the page
+     about 1272px (it draws a thin frame around it), which used to fall back to the phone menu. */
+  --breakpoint-xl: 72rem;
 
   --shadow-panel: 0 1px 2px rgb(16 26 45 / 0.06), 0 8px 24px -12px rgb(16 26 45 / 0.18);
   --shadow-lift: 0 2px 4px rgb(16 26 45 / 0.06), 0 18px 40px -18px rgb(16 26 45 / 0.28);
@@ -109,6 +112,18 @@ body {
 
 .dark-section :focus-visible {
   outline-color: var(--color-cyan);
+}
+
+/*
+ * Touch screens: iOS Safari zooms the page when a focused field is under 16px, so fields use 16px there.
+ * Unlayered on purpose, so it wins over the `text-sm` utility on the fields.
+ */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"]),
+  select,
+  textarea {
+    font-size: 1rem;
+  }
 }
 
 /* Fine precision grid used behind hero and technology sections. */
@@ -706,4 +721,23 @@ html {
   inset-block: 0;
   left: 0;
   width: 0.25rem;
+}
+
+/* Set by MotionEffects on sections outside the viewport. */
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Short text links ("Home", "Terms"): a 44px wide touch area on touch screens without moving anything. */
+@media (pointer: coarse) {
+  .tap-wide {
+    position: relative;
+  }
+  .tap-wide::after {
+    content: "";
+    position: absolute;
+    inset: 0 -6px;
+  }
 }

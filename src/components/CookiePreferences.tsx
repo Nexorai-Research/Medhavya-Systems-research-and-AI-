@@ -44,10 +44,10 @@ export function CookiePreferences() {
 
   return (
     <>
-      <button type="button" onClick={open} className="inline-block py-1.5 hover:text-white">
+      <button type="button" onClick={open} className="inline-block py-1.5 hover:text-white pointer-coarse:py-3.5">
         Cookie preferences
       </button>
-      <dialog ref={ref} aria-labelledby="cookie-prefs-title" className="m-auto w-[min(92vw,30rem)] rounded-[var(--radius-lg)] border border-line bg-white p-6 text-ink backdrop:bg-midnight/60">
+      <dialog ref={ref} aria-labelledby="cookie-prefs-title" className="m-auto max-h-[calc(100dvh-2rem)] w-[min(92vw,30rem)] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-line bg-white p-6 text-ink backdrop:bg-midnight/60">
         <h2 id="cookie-prefs-title" className="text-lg font-semibold text-midnight">
           Cookie preferences
         </h2>

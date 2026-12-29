@@ -63,18 +63,19 @@ export default function EnterprisePage() {
         <div aria-hidden className="pointer-events-none absolute -top-24 -left-32 size-[26rem] rounded-full bg-electric/15 blur-3xl" />
         <Container className="relative">
           <SectionHeading eyebrow="Capability matrix" title="What we take on" intro={`${services.length} practices, each with clearly stated boundaries. If a request falls outside them, we will say so.`} />
-          <div className="relative mt-12 overflow-x-auto rounded-[var(--radius-lg)] border border-line bg-white shadow-[var(--shadow-panel)]">
+          <p className="mt-8 text-xs text-muted lg:hidden">Swipe sideways to see every practice.</p>
+          <div role="region" aria-label="Capability matrix" tabIndex={0} className="relative mt-3 lg:mt-12 overflow-x-auto rounded-[var(--radius-lg)] border border-line bg-white shadow-[var(--shadow-panel)]">
             <AccentBar className="from-primary via-electric to-cyan" />
             <table className="w-full min-w-[640px] text-left text-sm">
               <caption className="sr-only">Capabilities by enterprise practice</caption>
               <thead>
                 <tr className="border-b border-line bg-gradient-to-r from-[#eef3ff] to-[#f1f9fd]">
-                  <th scope="col" className="p-4 pt-5 font-semibold text-muted">
+                  <th scope="col" className="sticky left-0 z-10 bg-[#eef3ff] p-4 pt-5 font-semibold text-muted">
                     Capability
                   </th>
                   {services.map((s) => (
-                    <th key={s.slug} scope="col" className="p-4 pt-5 font-semibold text-midnight">
-                      <Link href={`/enterprise-solutions/${s.slug}`} className="inline-flex items-center gap-1 hover:text-primary">
+                    <th key={s.slug} scope="col" className="min-w-28 p-4 pt-5 font-semibold text-midnight">
+                      <Link href={`/enterprise-solutions/${s.slug}`} className="inline-flex items-center gap-1 pointer-coarse:py-0.5 pointer-coarse:min-h-11 hover:text-primary">
                         {s.name} <ArrowUpRight aria-hidden className="size-3.5" />
                       </Link>
                     </th>
@@ -84,7 +85,7 @@ export default function EnterprisePage() {
               <tbody>
                 {allCapabilities.map(({ c, slug }) => (
                   <tr key={c} className="border-b border-line transition-colors last:border-b-0 hover:bg-canvas">
-                    <th scope="row" className="p-4 font-normal text-ink">
+                    <th scope="row" className="sticky left-0 z-10 w-36 min-w-36 bg-white p-4 font-normal text-ink shadow-[1px_0_0_var(--color-line)] sm:w-56">
                       {c}
                     </th>
                     {services.map((s) => (
@@ -112,8 +113,8 @@ export default function EnterprisePage() {
         <div aria-hidden className="absolute -top-40 -left-32 size-[30rem] rounded-full bg-primary/30 blur-[120px]" />
         <Container className="relative">
           <SectionHeading tone="dark" eyebrow="Delivery lifecycle" title="Discover → Design → Build → Integrate → Improve" />
-          <ol data-reveal-group="100" className="relative mt-12 grid gap-4 md:grid-cols-5">
-            <span aria-hidden className="absolute top-[2.9rem] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary via-cyan to-primary md:block" />
+          <ol data-reveal-group="100" className="relative mt-12 grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+            <span aria-hidden className="absolute top-[2.9rem] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary via-cyan to-primary lg:block" />
             {deliveryLifecycle.map((s, i) => {
               const Icon = stepIcons[i] ?? Search;
               return (

@@ -64,15 +64,17 @@ export function CompareView({ products }: { products: CompareProduct[] }) {
         {chosen.length < 2 ? (
           <div className="rounded-[var(--radius-lg)] border border-dashed border-line-strong p-8 text-center text-sm text-muted">Select at least two products to compare them side by side.</div>
         ) : (
+          <>
+          <p className="mb-3 text-xs text-muted sm:hidden">Swipe sideways to compare.</p>
           <div role="region" aria-label="Product comparison table" tabIndex={0} className="overflow-x-auto rounded-[var(--radius-lg)] border border-line bg-white">
-            <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[520px] border-collapse sm:min-w-[640px] text-left text-sm">
               <caption className="sr-only">Comparison of {chosen.map((p) => p.name).join(", ")}</caption>
               <thead>
                 <tr className="border-b border-line">
-                  <td className="w-40 p-4" />
+                  <td className="sticky left-0 z-10 w-28 bg-white p-4 sm:w-40" />
                   {chosen.map((p) => (
-                    <th key={p.slug} scope="col" className="p-4 align-top text-base font-semibold text-midnight">
-                      <Link href={`/products/${p.slug}`} className="hover:text-primary">
+                    <th key={p.slug} scope="col" className="min-w-36 p-4 align-top text-base font-semibold text-midnight">
+                      <Link href={`/products/${p.slug}`} className="hover:text-primary pointer-coarse:inline-block pointer-coarse:py-2.5">
                         {p.name}
                       </Link>
                     </th>
@@ -82,7 +84,7 @@ export function CompareView({ products }: { products: CompareProduct[] }) {
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.label} className="border-b border-line last:border-b-0">
-                    <th scope="row" className="bg-canvas p-4 align-top font-medium text-midnight">
+                    <th scope="row" className="sticky left-0 z-10 w-28 min-w-28 bg-canvas p-3 align-top font-medium text-midnight sm:w-40 sm:p-4">
                       {r.label}
                     </th>
                     {chosen.map((p) => (
@@ -95,6 +97,7 @@ export function CompareView({ products }: { products: CompareProduct[] }) {
               </tbody>
             </table>
           </div>
+          </>
         )}
         <p className="mt-4 text-xs text-muted">Comparison reflects the information on each product page. Lifecycle stages show what is available today, and listings marked as demonstration are pending approval.</p>
       </div>

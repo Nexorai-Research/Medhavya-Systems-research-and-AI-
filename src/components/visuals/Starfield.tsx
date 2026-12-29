@@ -22,12 +22,13 @@ const stars = (() => {
 })();
 
 export function Starfield() {
+  // The glows are pinned from the top: percentage offsets made them jump while the hero was still streaming in.
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_72%_50%,#14224a_0%,#0b1430_45%,#070d20_100%)]" />
-      <div className="absolute top-[-10%] right-[2%] size-[38rem] rounded-full bg-primary/25 blur-[140px]" />
-      <div className="absolute right-[18%] bottom-[-18%] size-[30rem] rounded-full bg-violet-600/20 blur-[140px]" />
-      <div className="absolute top-[28%] right-[-6%] size-[22rem] rounded-full bg-amber-400/15 blur-[130px]" />
+      <div className="absolute -top-16 right-[2%] size-[38rem] rounded-full bg-primary/25 blur-[140px]" />
+      <div className="absolute top-[26rem] right-[18%] size-[30rem] rounded-full bg-violet-600/20 blur-[140px]" />
+      <div className="absolute top-48 right-[-6%] size-[22rem] rounded-full bg-amber-400/15 blur-[130px]" />
       <svg className="absolute inset-0 size-full" preserveAspectRatio="none" viewBox="0 0 100 100">
         {stars.map((s, i) => (
           <circle key={i} cx={s.x} cy={s.y} r={s.r / 10} fill={s.c} opacity={s.o} />

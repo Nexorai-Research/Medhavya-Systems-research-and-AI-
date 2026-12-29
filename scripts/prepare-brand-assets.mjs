@@ -1,6 +1,7 @@
 // Derives web-ready brand assets from the supplied logo JPEG.
 // Usage: node scripts/prepare-brand-assets.mjs
 // Re-run whenever public/brand/medhavya-logo-full.jpeg is replaced with an approved file.
+import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -44,4 +45,8 @@ const square = async (size, file) =>
 
 await square(512, "src/app/icon.png");
 await square(180, "src/app/apple-icon.png");
+// Favicons load on every page: store them as palette PNGs (about a quarter of the size).
+for (const file of ["src/app/icon.png", "src/app/apple-icon.png"]) {
+  await writeFile(out(file), await sharp(out(file)).png({ palette: true, quality: 90, effort: 10 }).toBuffer());
+}
 console.log("Brand assets written.");

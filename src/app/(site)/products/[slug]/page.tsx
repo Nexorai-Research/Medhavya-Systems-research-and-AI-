@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           </div>
           <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
             <div className="animate-rise">
-              <Link href={`/product-categories/${category.slug}`} className={`inline-flex items-center gap-2 py-1.5 text-sm font-medium ${onVideo ? `${ts} text-white hover:text-white/80` : "text-primary hover:text-primary-strong"}`}>
+              <Link href={`/product-categories/${category.slug}`} className={`inline-flex items-center gap-2 py-1.5 pointer-coarse:py-3.5 text-sm font-medium ${onVideo ? `${ts} text-white hover:text-white/80` : "text-primary hover:text-primary-strong"}`}>
                 <CategoryIcon icon={category.icon} className="size-4" /> {category.name}
               </Link>
               <h1 className={`mt-4 text-4xl font-semibold tracking-tight sm:text-5xl ${onVideo ? `${ts} text-white` : "text-midnight"}`}>
@@ -220,7 +220,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               .map((i, idx) => (
                 <span key={i.slug}>
                   {idx > 0 && ", "}
-                  <Link href={`/industries/${i.slug}`} className="underline underline-offset-2 hover:text-white">
+                  <Link href={`/industries/${i.slug}`} className="underline underline-offset-2 pointer-coarse:inline-block pointer-coarse:py-3.5 hover:text-white">
                     {i.name}
                   </Link>
                 </span>

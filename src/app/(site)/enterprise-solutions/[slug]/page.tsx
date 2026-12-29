@@ -153,8 +153,8 @@ export default async function EnterpriseServicePage({ params }: PageProps<"/ente
         <div aria-hidden className="absolute -top-40 -left-32 size-[30rem] rounded-full bg-primary/30 blur-[120px]" />
         <Container className="relative">
           <SectionHeading eyebrow="Process" title="From discovery to hand-over" tone="dark" />
-          <ol data-reveal-group="80" className="relative mt-12 grid gap-4 md:grid-cols-5">
-            <span aria-hidden className="absolute top-[2.9rem] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary via-cyan to-primary md:block" />
+          <ol data-reveal-group="80" className="relative mt-12 grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+            <span aria-hidden className="absolute top-[2.9rem] right-[10%] left-[10%] hidden h-px bg-gradient-to-r from-primary via-cyan to-primary lg:block" />
             {deliveryLifecycle.map((st, i) => {
               const Icon = stepIcons[i] ?? ListChecks;
               return (
@@ -181,7 +181,7 @@ export default async function EnterpriseServicePage({ params }: PageProps<"/ente
               <li key={o.slug}>
                 <Link href={`/enterprise-solutions/${o.slug}`} className="group flex h-full flex-col rounded-[var(--radius-lg)] border border-line bg-white p-5 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[var(--shadow-lift)]">
                   <span className="text-base font-semibold text-midnight group-hover:text-primary">{o.name}</span>
-                  <span className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">{o.summary}</span>
+                  <span className="mt-2 mb-auto line-clamp-5 text-sm leading-relaxed text-muted">{o.summary}</span>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                     Explore <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                   </span>

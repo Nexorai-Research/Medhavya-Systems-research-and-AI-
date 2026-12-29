@@ -49,11 +49,11 @@ export function ProductMockup({
             <span className="size-2.5 rounded-full bg-line-strong" />
             <span className="size-2.5 rounded-full bg-line-strong" />
           </span>
-          <span className="ml-2 truncate font-mono text-[0.72rem] text-muted">{product.name}</span>
+          <span className="ml-2 truncate font-mono text-[0.75rem] text-muted">{product.name}</span>
         </div>
         <div className={cn("grid", compact ? "grid-cols-1" : "grid-cols-1 sm:grid-cols-[132px_1fr]")}>
           {!compact && (
-            <ul aria-hidden className="hidden space-y-0.5 border-r sm:block border-line bg-canvas/60 p-3 text-[0.72rem]">
+            <ul aria-hidden className="hidden space-y-0.5 border-r sm:block border-line bg-canvas/60 p-3 text-[0.75rem]">
               {mockup.nav.map((n, i) => (
                 <li key={n} className={cn("rounded-md px-2.5 py-1.5", i === 0 ? "bg-white font-semibold text-primary shadow-sm" : "text-muted")}>
                   {n}
@@ -67,7 +67,7 @@ export function ProductMockup({
                 const Trend = trendIcon[t.trend ?? "flat"];
                 return (
                   <div key={t.label} className="rounded-[var(--radius-md)] border border-line p-2.5">
-                    <p className="text-[0.72rem] leading-tight text-muted">{t.label}</p>
+                    <p className="text-[0.75rem] leading-tight break-words hyphens-auto text-muted">{t.label}</p>
                     <p className="mt-1 flex items-center gap-1 text-sm font-semibold whitespace-nowrap text-midnight tabular-nums">
                       {t.value}
                       <Trend aria-hidden className="size-3 text-cyan-ink" />
@@ -99,8 +99,8 @@ export function ProductMockup({
                     <li key={r.primary} className="flex items-center gap-2.5 px-3 py-2">
                       <meta.Icon aria-label={meta.label} className={cn("size-3.5 shrink-0", meta.className)} />
                       <span className="min-w-0">
-                        <span className="block truncate text-[0.72rem] font-medium text-midnight">{r.primary}</span>
-                        <span className="block truncate text-[0.72rem] text-muted">{r.secondary}</span>
+                        <span className="block text-[0.75rem] leading-snug font-medium text-midnight">{r.primary}</span>
+                        <span className="block text-[0.75rem] leading-snug text-muted">{r.secondary}</span>
                       </span>
                     </li>
                   );
@@ -110,7 +110,7 @@ export function ProductMockup({
           </div>
         </div>
       </div>
-      <figcaption className={cn("mt-2.5 font-mono text-[0.72rem] tracking-wide text-muted", captionClassName)}>Illustrative concept UI · sample data</figcaption>
+      <figcaption className={cn("mt-2.5 font-mono text-[0.75rem] tracking-wide text-muted", captionClassName)}>Illustrative concept UI · sample data</figcaption>
     </figure>
   );
 }

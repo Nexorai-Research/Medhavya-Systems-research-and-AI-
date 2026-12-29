@@ -212,7 +212,7 @@ export default function HomePage() {
                 title={<span id="enterprise-heading">When the right software doesn’t exist yet, we build it with you.</span>}
                 intro="Custom software, applied AI and integration work — scoped in phases, delivered with governance, and handed over with documentation."
               />
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <ButtonLink href="/enterprise-solutions#consult" variant="light" arrow>
                   Discuss an Enterprise Project
                 </ButtonLink>
@@ -262,7 +262,7 @@ export default function HomePage() {
         <Container className="relative">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading eyebrow="Industry solutions" title={<span id="industries-heading">Business problems first. Products second.</span>} />
-            <ButtonLink href="/industries" variant="ghost" arrow>
+            <ButtonLink href="/industries" variant="ghost" arrow className="shrink-0">
               All industries
             </ButtonLink>
           </div>
@@ -278,7 +278,7 @@ export default function HomePage() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3 className="text-xl font-semibold tracking-tight text-midnight">
-                      <Link href={`/industries/${ind.slug}`} className="inline-block py-1.5 hover:text-primary">
+                      <Link href={`/industries/${ind.slug}`} className="inline-block py-1.5 pointer-coarse:py-3 hover:text-primary">
                         {ind.name}
                       </Link>
                     </h3>
@@ -289,7 +289,7 @@ export default function HomePage() {
                   </p>
                   <div className="relative mt-5 flex flex-wrap items-center gap-2">
                     {getProductsBySlugs(ind.relatedProducts).map((p) => (
-                      <Link key={p.slug} href={`/products/${p.slug}`} className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:text-white ${a.chip}`}>
+                      <Link key={p.slug} href={`/products/${p.slug}`} className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 pointer-coarse:min-h-11 text-xs font-semibold text-ink transition-colors hover:text-white ${a.chip}`}>
                         {p.name}
                         <ArrowRight aria-hidden className="size-3" />
                       </Link>
@@ -305,7 +305,7 @@ export default function HomePage() {
               <ul className="flex flex-wrap gap-2">
                 {moreIndustries.map((ind) => (
                   <li key={ind.slug}>
-                    <Link href={`/industries/${ind.slug}`} className="inline-flex min-h-9 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white">
+                    <Link href={`/industries/${ind.slug}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-full border border-line bg-white px-3.5 text-sm font-medium text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white">
                       {ind.name}
                     </Link>
                   </li>
