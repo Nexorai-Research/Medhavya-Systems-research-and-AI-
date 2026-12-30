@@ -64,6 +64,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     { Icon: LifeBuoy, label: "Support", value: product.support },
   ];
 
+  const sections = [
+    ["overview", "Overview"],
+    ["features", "Features"],
+    ["workflows", "Workflows"],
+    ["built-for", "Built for"],
+    ...(product.faqs.length > 0 ? [["faqs", "FAQs"]] : []),
+  ];
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -80,38 +88,49 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <section className={`relative overflow-hidden border-b border-line ${onVideo ? "hero-video-space" : ""}`}>
         {heroVideos[product.slug] && <HeroVideoBackground video={heroVideos[product.slug]} />}
         {!onVideo && <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" />}
-        <Container className="relative pt-5 pb-16 sm:pt-7 sm:pb-20">
+        <Container className="relative flex flex-col justify-between gap-10 pt-5 pb-10 sm:pt-7 lg:min-h-[min(calc(100svh-132px),44rem)] lg:pb-14">
           <div className={onVideo ? `${ts} font-medium [&_ol]:text-white [&_a]:hover:text-white/80` : ""}>
             <Breadcrumbs tone={onVideo ? "dark" : "light"} items={[{ label: "Products", href: "/products" }, { label: category.shortName, href: `/product-categories/${category.slug}` }, { label: product.name }]} />
           </div>
-          <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-            <div className="animate-rise">
-              <Link href={`/product-categories/${category.slug}`} className={`inline-flex items-center gap-2 py-1.5 pointer-coarse:py-3.5 text-sm font-medium ${onVideo ? `${ts} text-white hover:text-white/80` : "text-primary hover:text-primary-strong"}`}>
-                <CategoryIcon icon={category.icon} className="size-4" /> {category.name}
-              </Link>
-              <h1 className={`mt-4 text-4xl font-semibold tracking-tight sm:text-5xl ${onVideo ? `${ts} text-white` : "text-midnight"}`}>
-                <ViewTransition name={`product-title-${product.slug}`} share="morph" default="none">
-                  <span className="inline-block">{product.name}</span>
-                </ViewTransition>
-              </h1>
-              <p className={`mt-4 text-xl leading-relaxed text-pretty ${onVideo ? `${ts} font-medium text-white` : "text-ink"}`}>{product.summary}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <LifecycleBadge status={product.lifecycle} />
-                {product.isDemo && <DemoBadge tone={onVideo ? "dark" : "light"} className={onVideo ? `${ts} !text-white` : ""} />}
-              </div>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href={`/request-demo?product=${product.slug}`} arrow>
-                  Request a demo
-                </ButtonLink>
-                <ButtonLink href="#features" variant="secondary">
-                  See features
-                </ButtonLink>
-              </div>
+          <div className="max-w-3xl animate-rise">
+            <Link href={`/product-categories/${category.slug}`} className={`inline-flex items-center gap-2 py-1.5 pointer-coarse:py-3.5 text-sm font-medium ${onVideo ? `${ts} text-white hover:text-white/80` : "text-primary hover:text-primary-strong"}`}>
+              <CategoryIcon icon={category.icon} className="size-4" /> {category.name}
+            </Link>
+            <h1 className={`mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-6xl xl:text-7xl ${onVideo ? `${ts} text-white` : "text-midnight"}`}>
+              <ViewTransition name={`product-title-${product.slug}`} share="morph" default="none">
+                <span className="inline-block">{product.name}</span>
+              </ViewTransition>
+            </h1>
+            <p className={`mt-4 max-w-2xl text-lg leading-relaxed text-pretty sm:text-xl ${onVideo ? `${ts} font-medium text-white` : "text-ink"}`}>{product.summary}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-2">
+              <LifecycleBadge status={product.lifecycle} />
+              {product.isDemo && <DemoBadge tone={onVideo ? "dark" : "light"} className={onVideo ? `${ts} !text-white` : ""} />}
             </div>
-            <ProductHeroVisual product={product} />
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href={`/request-demo?product=${product.slug}`} arrow>
+                Request a demo
+              </ButtonLink>
+              <ButtonLink href="#features" variant="secondary">
+                See features
+              </ButtonLink>
+            </div>
           </div>
         </Container>
       </section>
+
+      <nav aria-label="On this page" className="sticky top-[72px] z-30 border-b border-line bg-white/95 backdrop-blur">
+        <Container>
+          <ul className="flex gap-1 overflow-x-auto py-1.5 [scrollbar-width:none]">
+            {sections.map(([id, label]) => (
+              <li key={id}>
+                <a href={`#${id}`} className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap text-ink hover:bg-canvas hover:text-primary">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </nav>
 
       {product.isDemo && (
         <div className="border-b border-line bg-warning-bg/60">
@@ -122,7 +141,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       )}
 
       {/* Problem & outcomes */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-canvas to-[#f1f6fd] py-20 sm:py-24">
+      <section id="overview" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-b from-canvas to-[#f1f6fd] py-20 sm:py-24">
         <div aria-hidden className="pointer-events-none absolute -top-24 -left-32 size-[26rem] rounded-full bg-electric/15 blur-3xl" />
         <div aria-hidden className="pointer-events-none absolute -right-32 bottom-0 size-[24rem] rounded-full bg-cyan/15 blur-3xl" />
         <Container className="relative grid gap-12 lg:grid-cols-[1fr_1fr]">
@@ -144,11 +163,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               ))}
             </ol>
           </div>
+          <div className="mx-auto w-full max-w-3xl lg:col-span-2">
+            <ProductHeroVisual product={product} />
+          </div>
         </Container>
       </section>
 
       {/* Features */}
-      <section id="features" className="scroll-mt-24 border-y border-line bg-white py-20 sm:py-24">
+      <section id="features" className="scroll-mt-32 border-y border-line bg-white py-20 sm:py-24">
         <Container>
           <SectionHeading eyebrow="Modules & features" title={`What ${product.name} does`} />
           <ul data-reveal-group="70" className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,7 +191,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {/* Workflows */}
-      <section className="py-20 sm:py-24">
+      <section id="workflows" className="scroll-mt-32 py-20 sm:py-24">
         <Container>
           <SectionHeading eyebrow="Workflows" title="How teams use it" />
           <div className={`mt-12 grid gap-6 ${product.useCases.length > 1 ? "lg:grid-cols-2" : "lg:grid-cols-[1.2fr_1fr] lg:items-center"}`}>
@@ -200,7 +222,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       </section>
 
       {/* Facts */}
-      <section className="dark-section bg-midnight py-16 text-white">
+      <section id="built-for" className="scroll-mt-32 dark-section bg-midnight py-16 text-white">
         <Container>
           <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {facts.map(({ Icon, label, value }) => (
@@ -231,7 +253,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       {/* FAQs */}
       {product.faqs.length > 0 && (
-        <section className="relative overflow-hidden bg-gradient-to-b from-canvas to-[#f1f6fd] py-20 sm:py-24">
+        <section id="faqs" className="scroll-mt-32 relative overflow-hidden bg-gradient-to-b from-canvas to-[#f1f6fd] py-20 sm:py-24">
           <div aria-hidden className="pointer-events-none absolute -top-24 -right-32 size-[26rem] rounded-full bg-electric/15 blur-3xl" />
           <Container className="relative grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <SectionHeading eyebrow="FAQs" title="Questions buyers ask" />

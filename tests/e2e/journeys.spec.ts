@@ -1,15 +1,29 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("core visitor journeys", () => {
-  test("home presents the proposition, categories and both CTAs", async ({ page }) => {
+  test("home presents the proposition and every product", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Software that moves businesses");
     await expect(page.getByRole("link", { name: "Explore Products" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Discuss an Enterprise Project" }).first()).toBeVisible();
-    await expect(page.locator("#categories-heading")).toBeVisible();
-    for (const name of ["Agriculture Software", "Healthcare Software", "Education Software", "Enterprise Software"]) {
-      await expect(page.getByRole("link", { name: new RegExp(name) }).first()).toBeVisible();
-    }
+    const products = page.getByRole("region", { name: "Products" });
+    await expect(products.getByRole("heading", { level: 2 })).toHaveCount(9);
+    await expect(products.getByText("Medhavya HRMS")).toHaveCount(0);
+  });
+
+  test("request a demo opens a pop-up with the clicked product chosen", async ({ page }) => {
+    await page.goto("/");
+    const dialog = page.getByRole("dialog", { name: "Demo request" });
+    await page.locator('[data-demo-product="medhavya-crm"]').getByRole("link", { name: "Request a demo" }).click();
+    await expect(dialog.getByLabel("Product of interest")).toHaveValue("medhavya-crm");
+    await expect(page).toHaveURL(/\/$/);
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(dialog).toBeHidden();
+
+    await page.goto("/products/mediai");
+    await page.getByRole("main").getByRole("link", { name: "Request a demo" }).first().click();
+    await expect(dialog.getByLabel("Product of interest")).toHaveValue("mediai");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
   });
 
   test("product discovery: filter catalogue and open a product", async ({ page }) => {

@@ -21,18 +21,20 @@ export function LeadForm({
   products = [],
   submitLabel = "Send enquiry",
   showTypeSelect = false,
+  defaultProduct = "",
 }: {
   enquiryType?: EnquiryType;
   products?: Option[];
   submitLabel?: string;
   showTypeSelect?: boolean;
+  defaultProduct?: string;
 }) {
   const id = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const started = useRef(false);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [productSlug, setProductSlug] = useState("");
+  const [productSlug, setProductSlug] = useState(defaultProduct);
 
   // Optional Cloudflare Turnstile check; the whole block is inert unless a public site key was configured at build time.
   const turnstileKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;

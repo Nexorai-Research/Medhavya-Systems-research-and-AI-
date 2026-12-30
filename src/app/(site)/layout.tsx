@@ -5,8 +5,9 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader, type NavData } from "@/components/layout/SiteHeader";
 import { MotionEffects } from "@/components/motion/MotionEffects";
 import { site } from "@/content/site";
-import { getCategories, getEnterpriseServices, getIndustries } from "@/lib/content";
+import { getCategories, getEnterpriseServices, getIndustries, getProducts } from "@/lib/content";
 import { env, siteUrl } from "@/lib/env";
+import { DemoDialog } from "@/features/leads/DemoDialog";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <SiteFooter />
+        <DemoDialog products={getProducts().map((p) => ({ value: p.slug, label: `${p.name} (${p.lifecycle})` }))} />
       </body>
     </html>
   );

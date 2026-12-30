@@ -8,7 +8,6 @@ import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..", "public");
 const clips = [
-  "videos/agro360ai-hero.mp4",
   ...(
     await Promise.all(
       ["videos/heroes", "videos/solutions"].map(async (dir) => (await readdir(path.join(root, dir))).filter((f) => f.endsWith(".mp4")).map((f) => `${dir}/${f}`)),

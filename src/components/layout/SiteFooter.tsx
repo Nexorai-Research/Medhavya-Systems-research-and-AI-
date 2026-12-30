@@ -10,7 +10,7 @@ import { getCategories, getEnterpriseServices, getIndustries } from "@/lib/conte
 export function SiteFooter() {
   const tel = telHref(site.contact.phone);
   const columns = [
-    { title: "Products", links: [{ href: "/products", label: "All products" }, ...getCategories().map((c) => ({ href: `/product-categories/${c.slug}`, label: c.shortName }))] },
+    { title: "Products", links: getCategories().map((c) => ({ href: `/product-categories/${c.slug}`, label: c.shortName })) },
     { title: "Industries", links: [{ href: "/solutions", label: "Solutions" }, ...getIndustries().map((i) => ({ href: `/industries/${i.slug}`, label: i.name }))] },
     {
       title: "Enterprise",

@@ -2,7 +2,7 @@
  * Background clips for hero sections, keyed by product slug. `hd` is the clip that is always used; `uhd` is an
  * optional higher-resolution master fetched only on very large, fast displays (none is shipped now) — see HeroVideoLayer.
  *
- * Source: free-licence footage from Pexels (https://www.pexels.com/license/); Agro360AI uses the supplied clip.
+ * Source: free-licence footage from Pexels (https://www.pexels.com/license/); Agro360AI uses a Mixkit clip (https://mixkit.co/license/).
  * Budget: clips are muted, 1280 px wide, 24 fps H.264 of ~0.3-5 MB each (no 4K masters are shipped; `uhd` is optional).
  */
 export interface HeroVideoSource {
@@ -26,7 +26,7 @@ export const categoryVideos: Record<string, string> = {
 };
 
 export const heroVideos: Record<string, HeroVideoSource> = {
-  "medhavya-agro": { hd: "/videos/agro360ai-hero.mp4" },
+  "medhavya-agro": { hd: "/videos/heroes/agro-loop-hd.mp4" }, // green crop field,
   mediai: { hd: "/videos/heroes/mediai-hd.mp4" }, // doctor reading an X-ray
   "medhavya-crm": { hd: "/videos/heroes/crm-hd.mp4" }, // employee presenting ideas
   "medhavya-manage": { hd: "/videos/heroes/manage-hd.mp4" }, // retail market interior
