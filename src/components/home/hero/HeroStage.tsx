@@ -60,6 +60,11 @@ export function HeroStage({ nodes, eyebrow, videos, children }: { nodes: HeroNod
   const shown = active ?? 0;
   const [seen, setSeen] = useState<ReadonlySet<number>>(() => new Set([0]));
   if (!seen.has(shown)) setSeen(new Set(seen).add(shown));
+  // Once the current clip plays, mount the next one so it is downloaded before its turn.
+  const preloadNext = () => {
+    const next = (shown + 1) % nodes.length;
+    setSeen((s) => (s.has(next) ? s : new Set(s).add(next)));
+  };
 
   // Story cycle: walks through the products while the visitor is not interacting.
   useEffect(() => {
@@ -127,7 +132,7 @@ export function HeroStage({ nodes, eyebrow, videos, children }: { nodes: HeroNod
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-midnight">
           {nodes.map((n, i) => {
             const video = videos[n.slug];
-            return video && seen.has(i) ? <HeroVideoLayer key={n.slug} video={video} active={i === shown} /> : null;
+            return video && seen.has(i) ? <HeroVideoLayer key={n.slug} video={video} active={i === shown} onPlaying={i === shown ? preloadNext : undefined} /> : null;
           })}
           <TextSide />
         </div>

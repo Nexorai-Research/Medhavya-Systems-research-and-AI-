@@ -22,7 +22,7 @@ export const categoryVideos: Record<string, string> = {
   enterprise: "/videos/heroes/erp-hd.mp4",
   education: "/videos/heroes/edusphere-hd.mp4",
   healthcare: "/videos/heroes/mediai-hd.mp4",
-  other: "/videos/heroes/logitrack-hd.mp4",
+  other: "/videos/heroes/logitrack-loop-hd.mp4",
 };
 
 export const heroVideos: Record<string, HeroVideoSource> = {
@@ -34,5 +34,5 @@ export const heroVideos: Record<string, HeroVideoSource> = {
   "medhavya-finsight": { hd: "/videos/heroes/finsight-hd.mp4" }, // financial market charts
   "medhavya-erp": { hd: "/videos/heroes/erp-hd.mp4" }, // skyscraper facade
   "medhavya-edusphere": { hd: "/videos/heroes/edusphere-hd.mp4" }, // classroom
-  "medhavya-logitrack": { hd: "/videos/heroes/logitrack-hd.mp4" }, // shipping containers and trucks
+  "medhavya-logitrack": { hd: "/videos/heroes/logitrack-loop-hd.mp4" }, // shipping containers and trucks
 };

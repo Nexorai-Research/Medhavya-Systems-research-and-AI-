@@ -8,7 +8,8 @@ type NetworkInfo = { saveData?: boolean; effectiveType?: string };
 /** True when the visitor asked to save data or is on a slow connection: no footage is downloaded then. */
 function lowBandwidth() {
   const conn = (navigator as Navigator & { connection?: NetworkInfo }).connection;
-  return conn?.saveData === true || (conn?.effectiveType !== undefined && conn.effectiveType !== "4g");
+  // Only real 2G counts: browsers often guess "3g" for the first seconds of an ordinary mobile connection.
+  return conn?.saveData === true || conn?.effectiveType?.endsWith("2g") === true;
 }
 
 /** True on a genuinely large, fast display, where a 4K master (if one is configured) is worth its download. */
@@ -26,7 +27,7 @@ function wantsUhd() {
  *  - Pauses while off-screen, while the tab is hidden, or while `active` is false.
  * Motion effects (scroll parallax, slow drift) are pure CSS in globals.css and are disabled for reduced motion.
  */
-export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSource; active?: boolean }) {
+export function HeroVideoLayer({ video, active = true, onPlaying }: { video: HeroVideoSource; active?: boolean; onPlaying?: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [ready, setReady] = useState(false);
   const activeRef = useRef(active);
@@ -59,6 +60,7 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
     // for as long as footage is still downloading. Until then the dark base shows.
     const attach = () => {
       if (lowBandwidth() || reduced.matches) return; // Save-Data, slow networks and reduced motion never download the clip
+      el.preload = "auto"; // a clip mounted ahead of its turn downloads while it waits
       el.src = video.uhd && wantsUhd() ? video.uhd : video.hd;
       sync();
     };
@@ -92,6 +94,10 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
         preload="metadata"
         tabIndex={-1}
         onLoadedData={() => setReady(true)}
+        onPlaying={() => {
+          setReady(true);
+          onPlaying?.();
+        }}
       />
     </div>
   );
@@ -122,7 +128,7 @@ export function HeroVideoBackground({ video }: { video: HeroVideoSource }) {
 
 /**
  * Full-bleed hero background that crossfades through several clips (one every `every` ms). A clip's file is only
- * requested once it is first shown, and clips that are not current are paused. Reduced-motion visitors stay on
+ * requested one turn ahead (once the current one is playing), and clips that are not current are paused. Reduced-motion visitors stay on
  * the first clip (its first frame).
  */
 export function CyclingHeroVideo({ clips, every = 7000 }: { clips: { label: string; video: HeroVideoSource }[]; every?: number }) {
@@ -143,7 +149,7 @@ export function CyclingHeroVideo({ clips, every = 7000 }: { clips: { label: stri
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-midnight">
-      {clips.map((c, i) => i <= reached && <HeroVideoLayer key={c.label} video={c.video} active={i === current} />)}
+      {clips.map((c, i) => i <= reached && <HeroVideoLayer key={c.label} video={c.video} active={i === current} onPlaying={i === current ? () => setReached((r) => Math.max(r, Math.min(i + 1, clips.length - 1))) : undefined} />)}
       <TextSide />
     </div>
   );
