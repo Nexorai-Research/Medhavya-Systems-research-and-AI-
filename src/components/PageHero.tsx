@@ -97,7 +97,7 @@ export function PageHero({
   const dark = tone === "dark" || onVideo;
   const ts = onVideo ? "[text-shadow:0_1px_3px_rgb(0_0_0/0.65),0_0_14px_rgb(0_0_0/0.5)]" : "";
   return (
-    <section className={cn("relative overflow-hidden border-b", dark ? "dark-section border-white/10 bg-midnight text-white" : "border-line bg-canvas")}>
+    <section className={cn("relative overflow-hidden border-b", dark ? "dark-section border-white/10 bg-midnight text-white" : "border-line bg-canvas", onVideo && "hero-video-space")}>
       {onVideo ? (
         // Video backgrounds are client components; the Suspense boundary keeps the static shell valid for Cache Components.
         <Suspense fallback={<div aria-hidden className="absolute inset-0 bg-midnight" />}>{background}</Suspense>

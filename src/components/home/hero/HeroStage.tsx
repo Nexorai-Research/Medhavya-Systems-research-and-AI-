@@ -122,7 +122,7 @@ export function HeroStage({ nodes, eyebrow, videos, children }: { nodes: HeroNod
   const spotlightKind = vignetteBySlug[spotlight.slug];
 
   return (
-    <div ref={sectionRef} className="hero-stage relative" data-on-video={onVideo ? "" : undefined}>
+    <div ref={sectionRef} className={`hero-stage relative ${onVideo ? "hero-video-space" : ""}`} data-on-video={onVideo ? "" : undefined}>
       {videos ? (
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden bg-midnight">
           {nodes.map((n, i) => {

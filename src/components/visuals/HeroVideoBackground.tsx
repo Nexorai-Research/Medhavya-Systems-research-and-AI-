@@ -18,6 +18,8 @@ function wantsUhd() {
 
 /**
  * One looping, muted background clip. It fills its positioned parent and is meant to sit on a dark base.
+ * Below 1024px it does not fill: the whole frame shows across the top, and the hero (.hero-video-space) starts its
+ * copy underneath, because covering a tall narrow hero would crop away most of the picture.
  *  - Full HD by default; the 4K master only on large, fast, non-Save-Data displays.
  *  - Fades in once the first frame is ready, so there is never a flash of an empty box.
  *  - prefers-reduced-motion / Save-Data: shows the first frame and never plays.
@@ -77,7 +79,7 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
   }, [video]);
 
   return (
-    <div className={`hero-video-parallax absolute inset-x-0 -top-[10vh] bottom-0 transition-opacity duration-1000 ${active ? "opacity-100" : "opacity-0"}`}>
+    <div className={`hero-video-frame hero-video-parallax absolute inset-x-0 -top-[10vh] bottom-0 transition-opacity duration-1000 ${active ? "opacity-100" : "opacity-0"}`}>
       {/* First frame of the clip: shows at once, and stays when the clip is withheld (slow network, Save-Data). */}
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized poster from scripts/extract-video-posters.mjs */}
       <img src={video.hd.replace(/\.mp4$/, ".webp")} alt="" fetchPriority="high" decoding="async" className="hero-video-drift absolute inset-0 size-full object-cover" />
@@ -96,12 +98,11 @@ export function HeroVideoLayer({ video, active = true }: { video: HeroVideoSourc
 }
 
 /**
- * Whisper-light shade on the text side only (left on desktop, full width on small screens where text spans the
- * hero). The footage on the visual side stays completely unshaded; this only keeps white copy legible over
+ * Whisper-light shade on the text side only (desktop; below that the text sits under the clip, not on it). The footage on the visual side stays completely unshaded; this only keeps white copy legible over
  * bright frames such as windows or sky.
  */
 export function TextSide() {
-  return <div aria-hidden className="absolute inset-0 bg-black/20 sm:bg-gradient-to-r sm:from-black/40 sm:via-black/15 sm:via-45% sm:to-transparent" />;
+  return <div aria-hidden className="absolute inset-0 bg-black/20 max-lg:hidden sm:bg-gradient-to-r sm:from-black/40 sm:via-black/15 sm:via-45% sm:to-transparent" />;
 }
 
 /**

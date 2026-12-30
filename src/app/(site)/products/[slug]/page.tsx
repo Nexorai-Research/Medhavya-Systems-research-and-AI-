@@ -77,7 +77,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      <section className="relative overflow-hidden border-b border-line">
+      <section className={`relative overflow-hidden border-b border-line ${onVideo ? "hero-video-space" : ""}`}>
         {heroVideos[product.slug] && <HeroVideoBackground video={heroVideos[product.slug]} />}
         {!onVideo && <div aria-hidden className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_80%_30%,black,transparent_70%)]" />}
         <Container className="relative pt-5 pb-16 sm:pt-7 sm:pb-20">
